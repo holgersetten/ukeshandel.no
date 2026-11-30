@@ -44,5 +44,11 @@ export function initDb(): void {
     const database = getDb();
     
     migrateCategories(database);
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS product_ingredients (
+        normalized_name TEXT PRIMARY KEY,
+        ingredient_key TEXT
+      )
+    `);
     console.log('✅ Database tables and triggers initialized');
 }

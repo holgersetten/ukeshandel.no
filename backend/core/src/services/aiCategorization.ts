@@ -1,18 +1,28 @@
 import OpenAI from 'openai';
 import { directCategories, getCategories } from '../config/categories';
+import { getIngredientBank } from '../config/ingredientKeys';
 export const AI_CATEGORY_BATCH_SIZE = 10;
-export interface AIProduct { normalizedName: string; title: string; description?: string }
-export interface AICategoryResult { categoryIds: string[] }
+export interface AIProduct {
+  normalizedName: string;
+  title: string;
+  description?: string;
+  needsCategory?: boolean;
+  needsIngredient?: boolean;
+}
+export interface AICategoryResult { categoryIds?: string[]; ingredientKey?: string | null }
 
 // Parser og validerer AI-responsen, og returnerer gyldige kategoriseringer som Map
-export function parseResults(content: string, products: AIProduct[], categories = getCategories()): Map<string,AICategoryResult> {
+export function parseResults(
+  content: string, products: AIProduct[], categories = getCategories(), ingredientBank = getIngredientBank(),
+): Map<string,AICategoryResult> {
   const parsed: unknown = JSON.parse(content);
   if (!parsed || typeof parsed !== 'object' || !('results' in parsed) || !Array.isArray(parsed.results)) {
     throw new Error('Ugyldig AI-respons');
   }
 
   const allowed = new Set(products.map(product => product.normalizedName));
-  const rowsByName = new Map<string, { categoryIds?: unknown }>();
+  const ingredientKeys = new Set(Object.values(ingredientBank).flat().map(ingredient => ingredient.ingredientKey));
+  const rowsByName = new Map<string, { categoryIds?: unknown; ingredientKey?: unknown }>();
   const duplicates = new Set<string>();
   for (const row of parsed.results) {
     if (!row || typeof row.normalizedName !== 'string' || !allowed.has(row.normalizedName)) continue;
@@ -21,13 +31,18 @@ export function parseResults(content: string, products: AIProduct[], categories 
   }
 
   const output = new Map<string,AICategoryResult>();
-  for (const [name, { categoryIds }] of rowsByName) {
-    if (duplicates.has(name) || !Array.isArray(categoryIds)) continue;
-
-    try {
-      const ids = categoryIds.length ? directCategories(categoryIds, 3, categories) : [];
-      output.set(name, { categoryIds: ids });
-    } catch { /* Ugyldige kategorier håndteres som manglende resultat av kategoriseringstjenesten. */ }
+  for (const [name, { categoryIds, ingredientKey }] of rowsByName) {
+    if (duplicates.has(name)) continue;
+    const result: AICategoryResult = {};
+    if (Array.isArray(categoryIds)) {
+      try {
+        result.categoryIds = categoryIds.length ? directCategories(categoryIds, 3, categories) : [];
+      } catch { /* En ugyldig kategori kan fortsatt ha en gyldig ingrediensnøkkel. */ }
+    }
+    if (ingredientKey === null || (typeof ingredientKey === 'string' && ingredientKeys.has(ingredientKey))) {
+      result.ingredientKey = ingredientKey;
+    }
+    if (result.categoryIds !== undefined || result.ingredientKey !== undefined) output.set(name, result);
   }
   return output;
 }
@@ -44,6 +59,7 @@ export async function batchCategorizeWithAI(products: AIProduct[]): Promise<Map<
     
     const batch = products.slice(i,i+AI_CATEGORY_BATCH_SIZE);
     const categories = getCategories();
+    const ingredientBank = getIngredientBank();
     const response = await client.chat.completions.create({
       model: 'gpt-5.6-terra',
       response_format: { type: 'json_object' },
@@ -82,22 +98,29 @@ Hvis «Øvrige varer» finnes i treet, bruk den bare for tydelige ikke-matvarer 
 
 Returner \`categoryIds: []\` når ingen plassering kan forsvares, også når varen er tydelig identifisert, men treet mangler en passende kategori.
 
+## Velg ingrediensnøkkel
+
+Kategori brukes til å organisere tilbudsoversikten. En ingredientKey identifiserer hva varen faktisk er og hva den kan dekke i en oppskrift. Flere ulike ingrediensnøkler kan forekomme i samme kategori. Velg ingrediensnøkkelen ut fra tittelen og beskrivelsen, uavhengig av kategorien. normalizedName brukes bare til å koble svaret til riktig varenavn.
+
+Velg én eksakt ingredientKey fra ingrediensbanken for varen slik den selges. Norske mandelpoteter 1,5 kg kan for eksempel vises under Frukt og grønt → Poteter og få ingrediensnøkkelen potet. Fløtegratinerte poteter dekker ikke rå poteter. Velg aldri en nøkkel bare fordi varen inneholder ingrediensen. Returner null hvis ingen nøkkel passer sikkert, eller tilbudet gjelder flere forskjellige varetyper.
+
 ## Svarformat
 
 Returner kun gyldig JSON. Gi nøyaktig ett resultat per produkt, og kopier \`normalizedName\` nøyaktig fra input. \`categoryIds\` skal inneholde null til tre unike, gyldige kategori-ID-er. Ikke legg til forklaringer eller andre felt.
 
-Returner et JSON-objekt med en \`results\`-liste. Hver oppføring skal inneholde \`normalizedName\` og \`categoryIds\`.`
+Returner et JSON-objekt med en \`results\`-liste. Hver oppføring skal inneholde \`normalizedName\`. Inkluder \`categoryIds\` med mindre \`needsCategory\` er false. Inkluder \`ingredientKey\` (streng eller null) med mindre \`needsIngredient\` er false.`
         },
         { 
           role: 'user', 
           content: JSON.stringify({ 
               categories,
+              ingredientBank,
               products: batch 
           })
         }
       ]});
 
-    for (const [name,result] of parseResults(response.choices[0]?.message?.content || '{}',batch,categories)) output.set(name,result);
+    for (const [name,result] of parseResults(response.choices[0]?.message?.content || '{}',batch,categories,ingredientBank)) output.set(name,result);
   }
 
   return output;

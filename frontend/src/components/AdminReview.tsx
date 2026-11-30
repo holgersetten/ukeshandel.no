@@ -40,7 +40,7 @@ function AdminReview() {
 
       const currentNames = new Set(allData.offers.map(o=>o.normalizedName));
       const history: Offer[] = historical.classifications.filter(c=>!currentNames.has(c.normalizedName)).map(c=>({
-        title:c.normalizedName,normalizedName:c.normalizedName,categoryIds:c.categoryIds,effectiveCategoryIds:[],categories:[],
+        title:c.normalizedName,normalizedName:c.normalizedName,categoryIds:c.categoryIds,effectiveCategoryIds:[],categories:[],ingredientKey:null,
         categorySource:c.source,categoryConfidence:c.confidence,needsReview:c.needsReview,reviewReason:c.reviewReason,
         store:'Historisk',price:0,currency:'NOK',isActive:false
       }));

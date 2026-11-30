@@ -1,7 +1,10 @@
 ﻿import { normalizeTitle } from '../utils/normalizeTitle';
 import { directCategories, getCategories, withAncestors } from '../config/categories';
 import * as cache from '../db/categoryCacheRepo';
+import { getIngredientKey, saveIngredientKey } from '../db/productIngredientRepo';
 import { AI_CATEGORY_BATCH_SIZE, batchCategorizeWithAI, type AIProduct } from './aiCategorization';
+
+const missingResponse = 'AI returnerte ingen gyldig kategorisering';
 
 class CategoryService {
 
@@ -15,7 +18,7 @@ class CategoryService {
     const categoryIds = entry?.categoryIds || [];
     const effectiveCategoryIds = withAncestors(categoryIds);
 
-    return { normalizedName, categoryIds, effectiveCategoryIds,
+    return { normalizedName, ingredientKey: getIngredientKey(normalizedName) ?? null, categoryIds, effectiveCategoryIds,
       categories: getCategories().filter(c => effectiveCategoryIds.includes(c.id)),
       categorySource: entry?.source || 'unknown', categoryConfidence: entry?.confidence ?? null,
       needsReview: entry?.needsReview ?? true, reviewReason: entry?.reviewReason ?? null };
@@ -39,14 +42,18 @@ class CategoryService {
 
     const missing = new Map<string,AIProduct>();
 
-    // finner missing category offers
+    // Behandler navn som mangler kategorisering eller ingrediensvurdering.
     for (const offer of offers) {
       const normalizedName = normalizeTitle(offer.title);
-      const cached = normalizedName ? cache.get(normalizedName) : null;
-      if (normalizedName && !cached && !missing.has(normalizedName)) missing.set(normalizedName,{normalizedName,title:offer.title,description:offer.description});
+      if (!normalizedName || missing.has(normalizedName)) continue;
+      const cached = cache.get(normalizedName);
+      const needsCategory = !cached;
+      const needsIngredient = getIngredientKey(normalizedName) === undefined && cached?.reviewReason !== missingResponse;
+      if (needsCategory || needsIngredient) {
+        missing.set(normalizedName, { normalizedName, title: offer.title, description: offer.description, needsCategory, needsIngredient });
+      }
     }
 
-    // samler offers uten kategori i et array
     if (!missing.size) return;
     const products = [...missing.values()];
 
@@ -55,13 +62,15 @@ class CategoryService {
       const batch = products.slice(i, i + AI_CATEGORY_BATCH_SIZE);
       const results = await batchCategorizeWithAI(batch);
      
-      for (const { normalizedName: name } of batch) {
+      for (const { normalizedName: name, needsCategory, needsIngredient } of batch) {
         const result = results.get(name);
-        const ids = result?.categoryIds ?? [];
+        if (needsIngredient && result?.ingredientKey !== undefined) saveIngredientKey(name, result.ingredientKey);
+        if (!needsCategory) continue;
+        const ids = result?.categoryIds;
         let reviewReason: string | null = null;
-        if (!result) reviewReason = 'AI returnerte ingen gyldig kategorisering';
+        if (!ids) reviewReason = missingResponse;
         else if (!ids.length) reviewReason = 'KI fant ingen passende kategori';
-        cache.save(name, ids, 'ai', null, reviewReason);
+        cache.save(name, ids ?? [], 'ai', null, reviewReason);
       }
     }
   }

@@ -1,0 +1,487 @@
+[
+  {
+    "id": "ovnsbakt-laks",
+    "title": "Ovnsbakt laks med poteter og brokkoli",
+    "servings": 4,
+    "timeMinutes": 40,
+    "ingredients": [
+      {
+        "ingredientKey": "laksefilet",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "potet",
+        "amount": 750,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "brokkoli",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "sitron",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "olivenolje",
+        "amount": 2,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "salt",
+        "amount": 1,
+        "unit": "ts"
+      },
+      {
+        "ingredientKey": "sort-pepper",
+        "amount": 0.5,
+        "unit": "ts"
+      }
+    ],
+    "steps": [
+      "Sett ovnen på 220 °C. Del potetene i båter, vend dem i olivenolje og halvparten av saltet og bak dem i 25 minutter.",
+      "Krydre laksen med resten av saltet og pepper. Legg den ved potetene og bak i 10–12 minutter, til fisken flaker seg lett.",
+      "Damp brokkolien i 4–5 minutter og server med sitronbåter."
+    ]
+  },
+  {
+    "id": "fiskekaker-med-potetmos",
+    "title": "Fiskekaker med potetmos og erter",
+    "servings": 4,
+    "timeMinutes": 20,
+    "ingredients": [
+      {
+        "ingredientKey": "fiskekaker",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "potetmos",
+        "amount": 800,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "erter",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "smor",
+        "amount": 1,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "sitron",
+        "amount": 0.5,
+        "unit": "stk"
+      }
+    ],
+    "steps": [
+      "Varm potetmosen etter anvisningen på pakken. Mengden gjelder ferdig tilberedt mos.",
+      "Stek fiskekakene i smør på middels varme til de er gjennomvarme.",
+      "Kok ertene i 2–3 minutter, hell av vannet og server med sitronbåter."
+    ]
+  },
+  {
+    "id": "kjottboller-i-tomatsaus",
+    "title": "Kjøttboller i tomatsaus med pasta",
+    "servings": 4,
+    "timeMinutes": 30,
+    "ingredients": [
+      {
+        "ingredientKey": "kjottboller",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "pasta",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "passata",
+        "amount": 500,
+        "unit": "ml"
+      },
+      {
+        "ingredientKey": "gul-lok",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "hvitlok",
+        "amount": 2,
+        "unit": "fedd"
+      },
+      {
+        "ingredientKey": "olivenolje",
+        "amount": 1,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "oregano-torket",
+        "amount": 1,
+        "unit": "ts"
+      },
+      {
+        "ingredientKey": "parmesan",
+        "amount": 40,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Kok pastaen etter anvisningen på pakken.",
+      "Finhakk løk og hvitløk og surr dem i olje. Tilsett passata og oregano.",
+      "La kjøttbollene småkoke i sausen til de er gjennomvarme og eventuell rå farse er gjennomstekt. Server med pasta og revet parmesan."
+    ]
+  },
+  {
+    "id": "kyllingwok",
+    "title": "Kyllingwok med ris",
+    "servings": 4,
+    "timeMinutes": 25,
+    "ingredients": [
+      {
+        "ingredientKey": "kyllingfilet",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "wokgronnsaker",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "ris",
+        "amount": 300,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "soyasaus",
+        "amount": 3,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "ingefaer",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "rapsolje",
+        "amount": 2,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "lime",
+        "amount": 1,
+        "unit": "stk"
+      }
+    ],
+    "steps": [
+      "Kok risen etter anvisningen på pakken.",
+      "Skjær kyllingen i strimler og stek den gjennom i halvparten av oljen. Legg den til side.",
+      "Stek grønnsakene i resten av oljen. Vend inn kylling, revet ingefær, soyasaus og limesaft. Server med ris."
+    ]
+  },
+  {
+    "id": "reinskav-med-rotgronnsaker",
+    "title": "Reinskav i fløtesaus med rotgrønnsaker",
+    "servings": 4,
+    "timeMinutes": 35,
+    "ingredients": [
+      {
+        "ingredientKey": "reinskav",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "rotgronnsaksblanding",
+        "amount": 650,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "sjampinjong",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "gul-lok",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "matflote",
+        "amount": 250,
+        "unit": "ml"
+      },
+      {
+        "ingredientKey": "smor",
+        "amount": 2,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "rorte-tyttebaer",
+        "amount": 4,
+        "unit": "ss"
+      }
+    ],
+    "steps": [
+      "Vend rotgrønnsakene i halvparten av smøret, smeltet, og bak ved 220 °C til de er møre, ca. 25 minutter.",
+      "Brun reinskavet i resten av smøret. Tilsett skivet sopp og hakket løk og stek videre til løken er myk.",
+      "Hell over matfløten og la det småkoke i 5 minutter. Server med rotgrønnsaker og rørte tyttebær."
+    ]
+  },
+  {
+    "id": "taco-med-storfe",
+    "title": "Taco med kjøttdeig, mais og avokado",
+    "servings": 4,
+    "timeMinutes": 25,
+    "ingredients": [
+      {
+        "ingredientKey": "kjottdeig-storfe",
+        "amount": 500,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "tacokrydder",
+        "amount": 30,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "tortilla",
+        "amount": 8,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "mais",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "avokado",
+        "amount": 2,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "tomat",
+        "amount": 2,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "romme",
+        "amount": 150,
+        "unit": "g"
+      }
+    ],
+    "steps": [
+      "Brun kjøttdeigen og tilsett tacokrydder og vann etter anvisningen på posen.",
+      "Skjær tomat og avokado i terninger. La maisen renne av.",
+      "Varm tortillaene og server med kjøttdeig, grønnsaker og rømme."
+    ]
+  },
+  {
+    "id": "fiskeburger-med-agurksalat",
+    "title": "Fiskeburger med agurksalat",
+    "servings": 4,
+    "timeMinutes": 20,
+    "ingredients": [
+      {
+        "ingredientKey": "fiskeburger",
+        "amount": 4,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "brod",
+        "amount": 8,
+        "unit": "skiver"
+      },
+      {
+        "ingredientKey": "agurk",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "majones",
+        "amount": 4,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "sitron",
+        "amount": 0.5,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "dill",
+        "amount": 2,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "rapsolje",
+        "amount": 1,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "salt",
+        "amount": 0.5,
+        "unit": "ts"
+      }
+    ],
+    "steps": [
+      "Skjær agurken tynt og vend den med sitronsaft, hakket dill og salt.",
+      "Stek fiskeburgerne i olje etter anvisningen på pakken. Rist brødskivene.",
+      "Smør majones på brødet og legg på fiskeburger og avrent agurksalat."
+    ]
+  },
+  {
+    "id": "kikertgryte-med-ris",
+    "title": "Kikertgryte med tomat, spinat og ris",
+    "servings": 4,
+    "timeMinutes": 30,
+    "ingredients": [
+      {
+        "ingredientKey": "kikerter",
+        "amount": 480,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "tomat-hermetisk",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "kokosmelk",
+        "amount": 400,
+        "unit": "ml"
+      },
+      {
+        "ingredientKey": "spinat",
+        "amount": 150,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "gul-lok",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "karripulver",
+        "amount": 2,
+        "unit": "ts"
+      },
+      {
+        "ingredientKey": "rapsolje",
+        "amount": 1,
+        "unit": "ss"
+      },
+      {
+        "ingredientKey": "ris",
+        "amount": 280,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "salt",
+        "amount": 0.5,
+        "unit": "ts"
+      }
+    ],
+    "steps": [
+      "Kok risen etter anvisningen på pakken.",
+      "Surr hakket løk i olje og rør inn karripulver. Tilsett tomater, kokosmelk og avrente kikerter.",
+      "La gryta småkoke i 15 minutter, vend inn spinaten og smak til med salt. Server med ris."
+    ]
+  },
+  {
+    "id": "torsk-med-poteter",
+    "title": "Ovnsbakt torsk med poteter og persillesmør",
+    "servings": 4,
+    "timeMinutes": 35,
+    "ingredients": [
+      {
+        "ingredientKey": "torskefilet",
+        "amount": 600,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "potet",
+        "amount": 750,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "gulrot",
+        "amount": 400,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "smor",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "bladpersille",
+        "amount": 15,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "sitron",
+        "amount": 1,
+        "unit": "stk"
+      },
+      {
+        "ingredientKey": "salt",
+        "amount": 1,
+        "unit": "ts"
+      }
+    ],
+    "steps": [
+      "Kok potetene til de er møre. Skjær gulrøttene i skiver og kok dem de siste 7–8 minuttene.",
+      "Salt torsken og bak den ved 200 °C i 10–15 minutter, til den flaker seg lett.",
+      "Smelt smøret og rør inn hakket persille og litt sitronsaft. Server over torsken."
+    ]
+  },
+  {
+    "id": "pasta-med-pesto",
+    "title": "Pasta med pesto, tomat og mozzarella",
+    "servings": 4,
+    "timeMinutes": 20,
+    "ingredients": [
+      {
+        "ingredientKey": "pasta",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "pesto",
+        "amount": 100,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "tomat",
+        "amount": 350,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "mozzarella",
+        "amount": 250,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "ruccola",
+        "amount": 60,
+        "unit": "g"
+      },
+      {
+        "ingredientKey": "sitron",
+        "amount": 0.5,
+        "unit": "stk"
+      }
+    ],
+    "steps": [
+      "Kok pastaen og ta vare på litt av pastavannet før du heller av resten.",
+      "Del tomatene i båter og riv mozzarellaen i biter.",
+      "Vend varm pasta med pesto, litt pastavann og sitronsaft. Bland inn tomat, mozzarella og ruccola."
+    ]
+  }
+]

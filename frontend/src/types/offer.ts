@@ -29,6 +29,7 @@ export interface Offer {
   normalizedName: string;
   categoryIds: string[];
   effectiveCategoryIds: string[];
+  ingredientKey: string | null;
   categories: Category[];
   categorySource: string;
   categoryConfidence: number | null;

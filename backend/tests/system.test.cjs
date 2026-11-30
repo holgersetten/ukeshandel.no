@@ -57,7 +57,7 @@ test('two direct categories inherit their ancestors; title and source offer fiel
   service.setManualCategory('vegetarlasagne',[id('Ferdigretter'),id('Vegetar og vegansk')]);
   const result=(await offers.getAllOffers())[0];
   for(const key of Object.keys(lasagne)) assert.deepEqual(result[key],lasagne[key]);
-  assert.ok(!('productKey' in result));assert.ok(!('ingredientKey' in result));
+  assert.ok(!('productKey' in result));assert.equal(result.ingredientKey,null);
   assert.deepEqual(new Set(result.categoryIds),new Set([id('Ferdigretter'),id('Vegetar og vegansk')]));
   assert.ok(result.effectiveCategoryIds.includes(id('Middag og ferdigmat')));
   assert.equal(result.normalizedName,'vegetarlasagne');
@@ -65,15 +65,24 @@ test('two direct categories inherit their ancestors; title and source offer fiel
 });
 test('one AI request per normalized name across stores; leaf suggestions do not require confidence',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
-  const call=mock.method(ai,'batchCategorizeWithAI',async products=>{assert.equal(products.length,1);return new Map([[products[0].normalizedName,{categoryIds:[id('Ferdigretter'),id('Vegetar og vegansk')]}]]);});
+  const call=mock.method(ai,'batchCategorizeWithAI',async products=>{assert.equal(products.length,1);return new Map([[products[0].normalizedName,{categoryIds:[id('Ferdigretter'),id('Vegetar og vegansk')],ingredientKey:null}]]);});
   const input=[{...lasagne,title:'NY Lasagne'},{...lasagne,title:'  ny  lasagne ',store:'Kiwi'}];
   await service.categorizeOffers(input);await service.categorizeOffers(input);
   assert.equal(call.mock.callCount(),1);assert.equal(cache.get('ny lasagne').needsReview,false);
 });
-test('cached migration conflicts and manual decisions never go back to AI automatically',async()=>{
+test('ingredient backfill preserves existing categories and reuses the ingredient key',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
-  const call=mock.method(ai,'batchCategorizeWithAI',async()=>{throw Error('must not be called');});
-  await service.categorizeOffers([{title:'konflikt'},{title:'gammel usikker'},{title:'Tine melk'}]);assert.equal(call.mock.callCount(),0);
+  const before=cache.get('tine melk');
+  const call=mock.method(ai,'batchCategorizeWithAI',async products=>{
+    assert.deepEqual(products.map(({normalizedName,needsCategory,needsIngredient})=>
+      [normalizedName,needsCategory,needsIngredient]),[['tine melk',false,true]]);
+    return new Map([['tine melk',{ingredientKey:'melk',categoryIds:[id('Ris og korn')]}]]);
+  });
+  await service.categorizeOffers([{title:'Tine melk'}]);
+  await service.categorizeOffers([{title:'Tine melk'}]);
+  assert.equal(call.mock.callCount(),1);
+  assert.deepEqual(cache.get('tine melk'),before);
+  assert.equal(service.categorizeOffer({title:'Tine melk'}).ingredientKey,'melk');
 });
 test('completed AI batches survive a later network failure',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
@@ -81,7 +90,7 @@ test('completed AI batches survive a later network failure',async()=>{
   mock.method(ai,'batchCategorizeWithAI',async products=>{
     batchSizes.push(products.length);
     if(batchSizes.length===2) throw Error('network');
-    return new Map(products.map(p=>[p.normalizedName,{categoryIds:[id('Ris og korn')]}]));
+    return new Map(products.map(p=>[p.normalizedName,{categoryIds:[id('Ris og korn')],ingredientKey:null}]));
   });
   const input=Array.from({length:11},(_,i)=>({title:'batch product '+i}));
   await assert.rejects(service.categorizeOffers(input),/network/);
@@ -92,7 +101,7 @@ test('completed AI batches survive a later network failure',async()=>{
 test('invalid/missing AI answer is reviewed rather than repeatedly billed',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
   const call=mock.method(ai,'batchCategorizeWithAI',async()=>new Map([
-    ['no suitable category', {categoryIds:[]}],
+    ['no suitable category', {categoryIds:[],ingredientKey:null}],
   ]));
   const input=[{title:'missing result'},{title:'no suitable category'}];
   await service.categorizeOffers(input);await service.categorizeOffers(input);
@@ -111,6 +120,9 @@ test('AI validation accepts empty categories and rejects unknown IDs, excess cat
   assert.equal(parse({categoryIds:['Ris og korn']}).size,0);
   assert.equal(parse({categories:[id('Ris og korn')]}).size,0);
   assert.deepEqual(parse({categoryIds:[]}).get('a'),{categoryIds:[]});
+  assert.deepEqual(parse({ingredientKey:'potet'}).get('a'),{ingredientKey:'potet'});
+  assert.deepEqual(parse({categoryIds:['fake'],ingredientKey:'potet'}).get('a'),{ingredientKey:'potet'});
+  assert.deepEqual(parse({categoryIds:[],ingredientKey:'poteter'}).get('a'),{categoryIds:[]});
   assert.equal(parse({categoryIds:[id('Ris og korn'),id('Pasta og nudler'),id('Melk'),id('Vegetar og vegansk')]}).size,0);
   assert.equal(parse({categoryIds:[id('Ris og korn'),id('Ris og korn')]}).size,0);
   assert.deepEqual(parse({categoryIds:[id('Middag og ferdigmat'),id('Ferdigretter'),id('Vegetar og vegansk')]}).get('a').categoryIds,[id('Ferdigretter'),id('Vegetar og vegansk')]);

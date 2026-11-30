@@ -5,7 +5,8 @@ Middag og ferdigmat
 ├── Ris og korn
 ├── Supper og grøt
 ├── Vegetar og vegansk
-└── Taco og tex-mex
+├── Taco og tex-mex
+└── Middagstilbehør
 
 Frukt og grønt
 ├── Frukt
@@ -21,14 +22,17 @@ Kjøtt og fjærkre
 ├── Svin
 ├── Lam
 ├── Kylling
-├── Pølser og burgere 
+├── Pølser og burgere
 ├── Kjøttdeig
+├── Kalkun
+├── Kjøttkaker, kjøttboller og karbonader
 └── Annet kjøtt og fjærkre
 
 Fisk og sjømat
 ├── Fisk
 ├── Skalldyr og skjell
-└── Andre fiskeprodukter
+├── Andre fiskeprodukter
+└── Fiskekaker
 
 Meieri og egg
 ├── Melk
