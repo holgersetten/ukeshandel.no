@@ -33,6 +33,9 @@ export interface PlannerPreferences {
   mode: 'student';
   servings: number;
   dinnerCount: number;
+  lockedMeals?: readonly PlannedMeal[];
+  excludedRecipeIds?: readonly string[];
+  excludedIngredientKeys?: readonly string[];
 }
 
 export interface PlannerInput {
