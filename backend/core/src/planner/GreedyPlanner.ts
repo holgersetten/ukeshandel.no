@@ -1,5 +1,6 @@
+import { studentModeConfig } from '../config/mealPlanner';
 import type { Planner } from './Planner';
-import { evaluatePlan, type PlanEvaluation, type PlanEvaluationOptions } from './planEvaluation';
+import { evaluatePlan, evaluatePlanWithinBudget, scorePlan, type PlanEvaluation, type PlanEvaluationOptions } from './planEvaluation';
 import { QuantityError } from './quantities';
 import type { PlannedMeal, PlannerInput } from './types';
 
@@ -9,6 +10,26 @@ type Evaluate = (meals: readonly PlannedMeal[]) => PricedPlan | undefined;
 function unusedMeals(candidates: readonly PlannedMeal[], selected: readonly PlannedMeal[]) {
   const selectedIds = new Set(selected.map(meal => meal.recipeId));
   return candidates.filter(candidate => !selectedIds.has(candidate.recipeId));
+}
+
+function fillPlan(
+  initial: PricedPlan,
+  candidates: readonly PlannedMeal[],
+  dinnerCount: number,
+  evaluate: Evaluate,
+): PricedPlan | undefined {
+  let current = initial;
+  while (current.meals.length < dinnerCount) {
+    let next: PricedPlan | undefined;
+    for (const candidate of unusedMeals(candidates, current.meals)) {
+      const trial = evaluate([...current.meals, candidate]);
+      // All trials extend the same plan, so lowest total is also lowest increase.
+      if (trial && (!next || trial.objectiveValue < next.objectiveValue)) next = trial;
+    }
+    if (!next) return undefined;
+    current = next;
+  }
+  return current;
 }
 
 function improveBySingleSwaps(
@@ -60,10 +81,10 @@ export class GreedyPlanner implements Planner {
       if (!eligibleIds.has(meal.recipeId)) throw new Error(`Låst middag er ukjent, ekskludert eller inkompatibel: ${meal.recipeId}.`);
     }
 
-    const evaluate: Evaluate = meals => {
+    const evaluator = (options: PlanEvaluationOptions, maxCost?: number): Evaluate => meals => {
       try {
-        const { objectiveValue, ...evaluation } = evaluatePlan(meals, input, this.options);
-        if (objectiveValue !== null) return { ...evaluation, objectiveValue };
+        const result = maxCost === undefined ? evaluatePlan(meals, input, options) : evaluatePlanWithinBudget(meals, input, maxCost, options);
+        if (result && result.objectiveValue !== null) return { ...result, objectiveValue: result.objectiveValue };
       } catch (error) {
         // A combination may require a conversion that the input cannot support.
         if (!(error instanceof QuantityError)) throw error;
@@ -72,20 +93,35 @@ export class GreedyPlanner implements Planner {
     };
 
     const candidates = eligible.map(recipe => ({ recipeId: recipe.id, servings }));
-    let current = evaluate([...lockedMeals]);
-    if (!current) throw new Error('De låste middagene kan ikke prises med tilgjengelige data.');
+    const costOnly = evaluator({ ...this.options, leftoverPenalty: 0, estimatedCostPenalty: 0 });
+    const lockedCost = costOnly([...lockedMeals]);
+    if (!lockedCost) throw new Error('De låste middagene kan ikke prises med tilgjengelige data.');
+    const first = fillPlan(lockedCost, candidates, dinnerCount, costOnly);
+    if (!first) throw new Error('For få kompatible oppskrifter med fullstendig prisgrunnlag til å fylle ukesplanen.');
+    const baseline = improveBySingleSwaps(first, candidates, lockedMeals.length, costOnly);
+    const baselineCost = baseline.offerCost + baseline.estimatedCost;
+    const maxCost = baselineCost + baselineCost * studentModeConfig.maxCostIncrease;
 
-    while (current.meals.length < dinnerCount) {
-      let next: PricedPlan | undefined;
-      for (const candidate of unusedMeals(candidates, current.meals)) {
-        const trial = evaluate([...current.meals, candidate]);
-        // All trials extend the same plan, so lowest total is also lowest increase.
-        if (trial && (!next || trial.objectiveValue < next.objectiveValue)) next = trial;
-      }
-      if (!next) throw new Error('For få kompatible oppskrifter med fullstendig prisgrunnlag til å fylle ukesplanen.');
-      current = next;
+    const leftoverPenalty = this.options.leftoverPenalty ?? studentModeConfig.leftoverPenalty;
+    const fallback = {
+      ...baseline,
+      objectiveValue: scorePlan(baseline, this.options),
+      shoppingList: baseline.shoppingList.map(item => item.pricing === 'offer' ? {
+        ...item, packages: { ...item.packages, objectiveValue: item.cost + leftoverPenalty * item.packages.leftoverValue },
+      } : item),
+    };
+    const bounded = evaluator(this.options, maxCost);
+    const repricedBaseline = bounded(baseline.meals);
+    let best = improveBySingleSwaps(
+      repricedBaseline && repricedBaseline.objectiveValue < fallback.objectiveValue ? repricedBaseline : fallback,
+      candidates, lockedMeals.length, bounded,
+    );
+    const lockedBounded = bounded([...lockedMeals]);
+    const second = lockedBounded && fillPlan(lockedBounded, candidates, dinnerCount, bounded);
+    if (second) {
+      const improved = improveBySingleSwaps(second, candidates, lockedMeals.length, bounded);
+      if (improved.objectiveValue < best.objectiveValue) best = improved;
     }
-
-    return improveBySingleSwaps(current, candidates, lockedMeals.length, evaluate);
+    return best;
   }
 }

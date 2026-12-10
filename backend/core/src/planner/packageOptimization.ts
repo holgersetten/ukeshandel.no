@@ -32,12 +32,22 @@ interface Decision {
   leftover: bigint;
   objective: number;
   packageIndex: number | null;
+  tail?: Decision;
 }
 
 interface Frame {
   remaining: bigint;
   nextPackage: number;
-  best?: Decision;
+  choices: Decision[];
+}
+
+/** Keeps only choices that trade higher purchase cost for a lower objective. */
+export function costFrontier<T extends { cost: number; objective: number }>(choices: T[]): T[] {
+  const frontier: T[] = [];
+  for (const choice of choices.sort((a,b) => a.cost - b.cost || a.objective - b.objective)) {
+    if (!frontier.length || choice.objective < frontier[frontier.length - 1].objective) frontier.push(choice);
+  }
+  return frontier;
 }
 
 // Use a common decimal scale so repeated subtraction produces stable memo keys.
@@ -51,41 +61,50 @@ function solvePackages(
   required: bigint,
   packages: readonly Package[],
   leftoverCost: (extra: bigint) => number,
-): Map<bigint, Decision> {
-  const memo = new Map<bigint, Decision>();
+  maxCost?: number,
+): Decision[] {
+  const memo = new Map<bigint, Decision[]>();
   // An explicit stack evaluates the recurrence without relying on the JS call stack.
-  const stack: Frame[] = [{ remaining: required, nextPackage: 0 }];
+  const stack: Frame[] = [{ remaining: required, nextPackage: 0, choices: [] }];
   while (stack.length) {
     const frame = stack[stack.length - 1];
     const { remaining, nextPackage } = frame;
     if (remaining <= 0n) {
-      memo.set(remaining, { cost: 0, leftover: -remaining, objective: leftoverCost(-remaining), packageIndex: null });
+      memo.set(remaining, [{ cost: 0, leftover: -remaining, objective: leftoverCost(-remaining), packageIndex: null }]);
       stack.pop();
       continue;
     }
 
     if (nextPackage === packages.length) {
-      memo.set(remaining, frame.best!);
+      memo.set(remaining, maxCost === undefined ? frame.choices : costFrontier(frame.choices));
       stack.pop();
       continue;
     }
 
     const pack = packages[nextPackage];
     const next = remaining - pack.quantity;
-    const tail = memo.get(next);
-    if (tail === undefined) {
-      stack.push({ remaining: next, nextPackage: 0 });
+    const tails = memo.get(next);
+    if (tails === undefined) {
+      stack.push({ remaining: next, nextPackage: 0, choices: [] });
       continue;
     }
 
-    const objective = pack.price + tail.objective;
-    if (!frame.best || objective < frame.best.objective ||
-        (objective === frame.best.objective && tail.leftover < frame.best.leftover)) {
-      frame.best = { cost: pack.price + tail.cost, leftover: tail.leftover, objective, packageIndex: nextPackage };
+    for (const tail of tails) {
+      const cost = pack.price + tail.cost;
+      const objective = pack.price + tail.objective;
+      const choice = { cost, objective, leftover: tail.leftover, packageIndex: nextPackage, tail };
+      if (maxCost !== undefined) {
+        if (cost <= maxCost) frame.choices.push(choice);
+      } else {
+        const [best] = frame.choices;
+        if (!best || objective < best.objective || (objective === best.objective && tail.leftover < best.leftover)) {
+          frame.choices[0] = choice;
+        }
+      }
     }
     frame.nextPackage++;
   }
-  return memo;
+  return memo.get(required)!;
 }
 
 /** Multiple copies of each offer may be purchased. Prices are per complete offer package. */
@@ -95,13 +114,34 @@ export function optimizePackages(
   leftoverPenalty: number,
   conversions?: IngredientConversions,
 ): PackageOptimizationResult {
+  return packageChoices(required, offers, leftoverPenalty, conversions)[0];
+}
+
+export function optimizePackageOptions(
+  required: RecipeIngredient,
+  offers: readonly PlannerOffer[],
+  leftoverPenalty: number,
+  maxCost: number,
+  conversions?: IngredientConversions,
+): PackageOptimizationResult[] {
+  if (!Number.isFinite(maxCost) || maxCost < 0) throw new RangeError('Kostnadstaket må være endelig og ikke-negativt.');
+  return packageChoices(required, offers, leftoverPenalty, conversions, maxCost);
+}
+
+function packageChoices(
+  required: RecipeIngredient,
+  offers: readonly PlannerOffer[],
+  leftoverPenalty: number,
+  conversions?: IngredientConversions,
+  maxCost?: number,
+): PackageOptimizationResult[] {
   if (!Number.isFinite(leftoverPenalty) || leftoverPenalty < 0) {
     throw new PackageOptimizationError('invalid-penalty', 'Reststraffen må være et endelig, ikke-negativt tall.');
   }
   if (required.amount === 0) {
     const { unit } = normalizeIngredientQuantity({ ...required, amount: 1 }, undefined, conversions);
-    return { purchases: [], currency: 'NOK', unit, purchaseCost: 0, purchasedAmount: 0, leftoverAmount: 0,
-      leftoverValue: 0, objectiveValue: 0 };
+    return [{ purchases: [], currency: 'NOK', unit, purchaseCost: 0, purchasedAmount: 0, leftoverAmount: 0,
+      leftoverValue: 0, objectiveValue: 0 }];
   }
   const { amount, unit } = normalizeIngredientQuantity(required, undefined, conversions);
   if (!offers.length) throw new PackageOptimizationError('no-offers', `Ingen pakninger for ${required.ingredientKey}.`);
@@ -122,24 +162,19 @@ export function optimizePackages(
   const requiredTicks = toTicks(demand);
   const packages = candidates.map(({price}, index) => ({ price, quantity: toTicks(sizes[index]) }));
   const leftoverCost = (extra: bigint) => leftoverPenalty === 0 ? 0 : leftoverPenalty * (fromTicks(extra) * averageUnitPrice);
-  const decisions = solvePackages(requiredTicks, packages, leftoverCost);
-  const best = decisions.get(requiredTicks)!;
-
-  const counts = packages.map(() => 0);
-  for (let remaining = requiredTicks; remaining > 0n;) {
-    const index = decisions.get(remaining)!.packageIndex!;
-    counts[index]++;
-    remaining -= packages[index].quantity;
-  }
-  const purchasedAmount = fromTicks(requiredTicks + best.leftover);
-  const leftoverAmount = fromTicks(best.leftover);
-  const leftoverValue = leftoverAmount * averageUnitPrice;
-  if (![purchasedAmount, leftoverValue, best.cost, best.objective].every(Number.isFinite)) {
-    throw new PackageOptimizationError('numeric-overflow', 'Mengde eller kostnad er utenfor tallområdet.');
-  }
-  return {
-    purchases: offers.map((offer, index) => ({ offer, packageCount: counts[index] })).filter(purchase => purchase.packageCount > 0),
-    currency: 'NOK', unit, purchaseCost: best.cost, purchasedAmount, leftoverAmount, leftoverValue,
-    objectiveValue: best.objective,
-  };
+  return solvePackages(requiredTicks, packages, leftoverCost, maxCost).map(decision => {
+    const counts = packages.map(() => 0);
+    for (let step = decision; step.packageIndex !== null; step = step.tail!) counts[step.packageIndex]++;
+    const purchasedAmount = fromTicks(requiredTicks + decision.leftover);
+    const leftoverAmount = fromTicks(decision.leftover);
+    const leftoverValue = leftoverAmount * averageUnitPrice;
+    if (![purchasedAmount, leftoverValue, decision.cost, decision.objective].every(Number.isFinite)) {
+      throw new PackageOptimizationError('numeric-overflow', 'Mengde eller kostnad er utenfor tallområdet.');
+    }
+    return {
+      purchases: offers.map((offer, index) => ({ offer, packageCount: counts[index] })).filter(purchase => purchase.packageCount > 0),
+      currency: 'NOK', unit, purchaseCost: decision.cost, purchasedAmount, leftoverAmount, leftoverValue,
+      objectiveValue: decision.objective,
+    };
+  });
 }
