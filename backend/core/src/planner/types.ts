@@ -53,8 +53,8 @@ export interface WeeklyPlan {
   currency: string;
   offerCost: number;
   estimatedCost: number;
-  /** Share of ingredient requirements with a price, expressed between 0 and 1. */
-  priceCoverage: number;
+  /** Price coverage between 0 and 1, or null when any required price is missing. */
+  priceCoverage: number | null;
   /** Requirements for which no price is available. */
   unpricedIngredients: readonly RecipeIngredient[];
 }
