@@ -6,7 +6,7 @@ import config from '../../../rest/src/config/index';
 import categoryService from './categoryService';
 import imageService from '../../../persistence/src/services/imageService';
 
-interface Offer {
+export interface Offer {
     title: string;
     description?: string;
     price: number | null;
