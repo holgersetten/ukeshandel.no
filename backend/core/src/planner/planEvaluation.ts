@@ -6,8 +6,8 @@ import {
 } from './quantities';
 import type { PlannedMeal, PlannerInput, RecipeIngredient, WeeklyPlan } from './types';
 
-type EvaluationData = Pick<PlannerInput, 'recipes' | 'offers' | 'priceEstimates'>;
-type IngredientNeed = RecipeIngredient & { unit: BaseUnit };
+export type EvaluationData = Pick<PlannerInput, 'recipes' | 'offers' | 'priceEstimates'>;
+export type IngredientNeed = RecipeIngredient & { unit: BaseUnit };
 
 export interface PlanEvaluationOptions {
   pantryIngredientKeys?: readonly string[];
@@ -30,13 +30,23 @@ export interface PlanEvaluation extends WeeklyPlan {
   shoppingList: readonly ShoppingListItem[];
 }
 
-const defaultPantry = ['salt', 'sort-pepper', 'vann'];
+export function evaluationSettings(options: PlanEvaluationOptions) {
+  const {
+    pantryIngredientKeys = ['salt', 'sort-pepper', 'vann'], conversions,
+    leftoverPenalty = studentModeConfig.leftoverPenalty,
+    estimatedCostPenalty = studentModeConfig.estimatedCostPenalty,
+  } = options;
+  if ([leftoverPenalty, estimatedCostPenalty].some(value => !Number.isFinite(value) || value < 0)) {
+    throw new RangeError('Straffene må være endelige og ikke-negative.');
+  }
+  return { pantry: new Set(pantryIngredientKeys), conversions, leftoverPenalty, estimatedCostPenalty };
+}
 
 function assertPositive(value: number, label: string) {
   if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${label} må være et positivt, endelig tall.`);
 }
 
-function collectNeeds(
+export function collectNeeds(
   meals: readonly PlannedMeal[],
   recipes: EvaluationData['recipes'],
   pantry: ReadonlySet<string>,
@@ -63,31 +73,23 @@ function collectNeeds(
   return [...needs.values()].map(need => ({ ...need, amount: Number(need.amount.toPrecision(15)) }));
 }
 
-function priceNeed(
+export function ingredientPriceSources(
   need: IngredientNeed,
   data: EvaluationData,
-  leftoverPenalty: number,
   conversions?: IngredientConversions,
-  maxCost?: number,
-): ShoppingListItem[] {
-  const compatible = data.offers.filter(offer => {
-    if (offer.ingredientKey !== need.ingredientKey) return false;
+) {
+  const packages = data.offers.flatMap(offer => {
+    if (offer.ingredientKey !== need.ingredientKey) return [];
     try {
       const quantity = convertIngredientQuantity(normalizeOfferQuantity(offer), need.unit, need.ingredientKey, conversions);
-      normalizeUnitPrice(offer.price, offer.currency, quantity);
-      return true;
+      const {pricePerUnit} = normalizeUnitPrice(offer.price, offer.currency, quantity);
+      return [{offer, amount:quantity.amount, price:offer.price!, pricePerUnit}];
     } catch (error) {
       if (!(error instanceof QuantityError)) throw error;
-      return false;
+      return [];
     }
   });
-  if (compatible.length) {
-    const choices = maxCost === undefined
-      ? [optimizePackages(need, compatible, leftoverPenalty, conversions)]
-      : optimizePackageOptions(need, compatible, leftoverPenalty, maxCost, conversions);
-    return choices.map(packages => ({ ...need, pricing: 'offer', cost: packages.purchaseCost, packages }));
-  }
-
+  if (packages.length) return {packages, estimatedPricePerUnit:undefined};
   let bestPrice: number | undefined;
   for (const estimate of data.priceEstimates) {
     if (estimate.ingredientKey !== need.ingredientKey) continue;
@@ -98,8 +100,26 @@ function priceNeed(
       if (!(error instanceof QuantityError)) throw error;
     }
   }
-  if (bestPrice === undefined) return [{ ...need, pricing: 'unpriced', cost: null }];
-  return [{ ...need, pricing: 'estimate', pricePerUnit: bestPrice, cost: need.amount * bestPrice }];
+  return {packages, estimatedPricePerUnit:bestPrice};
+}
+
+function priceNeed(
+  need: IngredientNeed,
+  data: EvaluationData,
+  leftoverPenalty: number,
+  conversions?: IngredientConversions,
+  maxCost?: number,
+): ShoppingListItem[] {
+  const {packages, estimatedPricePerUnit} = ingredientPriceSources(need, data, conversions);
+  if (packages.length) {
+    const offers = packages.map(pack => pack.offer);
+    const choices = maxCost === undefined
+      ? [optimizePackages(need, offers, leftoverPenalty, conversions)]
+      : optimizePackageOptions(need, offers, leftoverPenalty, maxCost, conversions);
+    return choices.map(choice => ({ ...need, pricing: 'offer', cost: choice.purchaseCost, packages: choice }));
+  }
+  if (estimatedPricePerUnit === undefined) return [{ ...need, pricing: 'unpriced', cost: null }];
+  return [{ ...need, pricing: 'estimate', pricePerUnit: estimatedPricePerUnit, cost: need.amount * estimatedPricePerUnit }];
 }
 
 export function scorePlan(
@@ -140,15 +160,8 @@ function evaluate(
   options: PlanEvaluationOptions = {},
   maxCost?: number,
 ): PlanEvaluation | undefined {
-  const {
-    pantryIngredientKeys = defaultPantry, conversions,
-    leftoverPenalty = studentModeConfig.leftoverPenalty,
-    estimatedCostPenalty = studentModeConfig.estimatedCostPenalty,
-  } = options;
-  if ([leftoverPenalty, estimatedCostPenalty].some(value => !Number.isFinite(value) || value < 0)) {
-    throw new RangeError('Straffene må være endelige og ikke-negative.');
-  }
-  const needs = collectNeeds(meals, data.recipes, new Set(pantryIngredientKeys), conversions);
+  const {pantry, conversions, leftoverPenalty, estimatedCostPenalty} = evaluationSettings(options);
+  const needs = collectNeeds(meals, data.recipes, pantry, conversions);
   const choices = needs.map(need => priceNeed(need, data, leftoverPenalty, conversions));
   let shoppingList = choices.map(items => items[0]);
   if (maxCost !== undefined) {
@@ -162,6 +175,16 @@ function evaluate(
     }
   }
 
+  const result = summarizePlan(meals, shoppingList, options);
+  if (maxCost !== undefined && result.offerCost + result.estimatedCost > maxCost) return undefined;
+  return result;
+}
+
+export function summarizePlan(
+  meals: readonly PlannedMeal[],
+  shoppingList: readonly ShoppingListItem[],
+  options: PlanEvaluationOptions,
+): PlanEvaluation {
   let offerCost = 0;
   let estimatedCost = 0;
   let leftoverValue = 0;
@@ -182,7 +205,6 @@ function evaluate(
   }
   const isFullyPriced = unpricedIngredients.length === 0;
   const totalCost = offerCost + estimatedCost;
-  if (maxCost !== undefined && totalCost > maxCost) return undefined;
   return {
     meals, currency: 'NOK', shoppingList, offerCost, estimatedCost, leftoverValue, unpricedIngredients,
     priceCoverage: isFullyPriced && totalCost > 0 ? offerCost / totalCost : null,

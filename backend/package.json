@@ -6,6 +6,7 @@
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",
     "express": "^4.21.2",
+    "highs": "1.16.0",
     "openai": "^6.16.0"
   },
   "devDependencies": {
@@ -20,7 +21,7 @@
     "start": "ts-node rest/src/server.ts",
     "dev": "nodemon --exec ts-node rest/src/server.ts",
     "build": "tsc",
-    "test": "node --require ts-node/register --test tests/system.test.cjs tests/planner-quantities.test.cjs tests/planner-package-optimization.test.cjs tests/planner-plan-evaluation.test.cjs tests/planner-greedy.test.cjs tests/planner-brute-force.test.cjs",
+    "test": "node --require ts-node/register --test tests/system.test.cjs tests/planner-quantities.test.cjs tests/planner-package-optimization.test.cjs tests/planner-plan-evaluation.test.cjs tests/planner-greedy.test.cjs tests/planner-brute-force.test.cjs tests/planner-milp.test.cjs",
     "categories:preview": "ts-node scripts/migrateCategories.ts --preview",
     "categories:migrate": "ts-node scripts/migrateCategories.ts --apply"
   }

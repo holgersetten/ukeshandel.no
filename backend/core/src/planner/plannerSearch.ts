@@ -46,7 +46,7 @@ export function createEvaluator(input: Readonly<PlannerInput>, options: PlanEval
   };
 }
 
-export function planCostLimit(plan: PricedPlan): number {
+export function planCostLimit(plan: Pick<PlanEvaluation, 'offerCost' | 'estimatedCost'>): number {
   const cost = plan.offerCost + plan.estimatedCost;
   return cost + cost * studentModeConfig.maxCostIncrease;
 }

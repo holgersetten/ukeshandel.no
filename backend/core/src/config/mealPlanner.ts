@@ -1,6 +1,7 @@
 export const mealPlannerConfig = {
   targetPriceCoverage: 0.80,
   bruteForceMaxCombinations: 10_000,
+  milpTimeLimitSeconds: 10,
 } as const;
 
 export const studentModeConfig = {
