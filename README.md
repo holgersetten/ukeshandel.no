@@ -1,138 +1,37 @@
-﻿# Ukeshandel.no
+﻿# Slik fungerer Ukeshandel.no, fra oppstart til tilbud på skjermen
 
-Henter tilbud fra Tjek, gjenbruker lagret kategorisering og bruker OpenAI for nye varenavn. Forsiden, tilbudskortene, søk, filtre og admin er beholdt.
+Ukeshandel.no samler dagligvaretilbud fra Tjek, kategoriserer varene og viser dem på én side der du kan søke, filtrere på butikk og kategori og sortere på pris. En administrator starter innhentingen manuelt. «Planlegg ukeshandel» står på forsiden som **Kommer snart**, så den aktive brukerreisen ender i tilbudsoversikten. Forsiden (frontend/src/pages/HomePage.tsx) · Appens sider (frontend/src/App.tsx)
 
-## Start og bruk
+## 1\. Appen starter
 
-Start med `run-app.bat`, eller kjør `npm run dev` i backend og frontend. Frontend bruker http://localhost:5173 og backend port 5000. Admin åpnes på `/admin` med det eksisterende lokale passordet `a`.
+På Windows starter `run-app.bat` backend og frontend. Backend er en Express-server på port `5000` som klargjør SQLite-databasen og kjører nødvendige migreringer. Frontend er React med Vite og åpnes på `http://localhost:5173`. Tilbud som allerede ligger på disk, kan vises så snart appen er oppe. Å starte appen utløser ingen innhenting fra Tjek. Oppstartsskript (run-app.bat) · Backendserver (backend/rest/src/server.ts) · Database (backend/core/src/db/db.ts)
 
-1. Trykk «Hent og kategoriser tilbud» i admin.
-2. Kontroller usikre forslag, også historiske navn og migreringskonflikter.
-3. Velg 1–3 direkte kategorier og lagre. Rettelsen gjelder samme normaliserte navn på tvers av butikker.
-4. «Vis alle» og søk lar deg rette også resultater som ikke ligger i kontrollkøen.
-5. På `/kategorier` kan du opprette, omdøpe, flytte og slette kategorier.
+## 2\. Administratoren starter innhentingen
 
-`OPENAI_API_KEY` legges i backend/.env. `SKIP_AI=true` deaktiverer AI. Vanlig visning av tilbud gjør ingen Tjek- eller AI-kall. Det finnes ingen automatisk søndagsoppdatering.
+På `/admin` logger administratoren inn med nøkkelen som er konfigurert som `ADMIN_API_KEY`, og trykker **Hent og kategoriser tilbud**. Frontend kaller `POST /api/offers/update`. Serveren kontrollerer nøkkelen og gjenbruker den pågående jobben hvis flere oppdateringskall kommer samtidig. Det er denne handlingen som starter den vanlige oppdateringen. Adminside (frontend/src/pages/AdminPage.tsx) · API-ruter (backend/rest/src/routes/offers.ts) · Oppdateringsjobb (backend/core/src/services/offerUpdateService.ts)
 
-## Én oppslagsnøkkel: normalizedName
+## 3\. Backend henter og lagrer tilbud fra Tjek
 
-Original `title` beholdes urørt. `normalizeTitle.ts` beregner `normalizedName`: små bokstaver, tegnsetting erstattet av mellomrom, sammenslåtte mellomrom og trimming. Ingen AI brukes til normalisering.
+Backend henter tilbud parallelt for de 12 butikkjedene som er aktivert i konfigurasjonen, blant annet Kiwi, Rema 1000, Meny, Spar og Coop Extra. For hver kjede henter den **den nyest publiserte katalogen** og leser katalogens _hotspots_, som er feltene der Tjek knytter tilbud til katalogen.
 
-Eksempel: `  TINE   Mellommelk! ` gir `tine mellommelk`. Butikk, mengde, pris og periode inngår ikke i kategorioppslaget. Ulike navn for samme vare kan fortsatt gi ulike oppslag.
+Hvert tilbud får blant annet tittel, beskrivelse, tilbudspris, eventuell førpris, mengde, bilde, butikk og gyldighetsdatoer når kilden oppgir dem. Katalogens datoer brukes hvis datoene mangler på selve tilbudet. Backend legger også til butikklogo og forsøker å supplere manglende bildelenker. Deretter lagres tilbudene i én JSON-fil per butikk. Et tomt resultat lar den gamle butikkfilen ligge. Flere Tjek-feil returneres som tomme resultater, så en oppdatering som meldes fullført kan fortsatt inneholde eldre tilbud fra enkelte butikker. Butikkonfigurasjon (backend/rest/src/config/stores.ts) · Tjek-integrasjon (backend/persistence/src/services/tjekApiService.ts) · Tilbudstjeneste (backend/core/src/services/offerService.ts)
 
-`productKey`, `categoryKey` og `ingredientKey` er fjernet fra aktiv kategorisering og API-modellen. Historiske tilbudsfiler kan fremdeles inneholde gamle felter; de utelates ved lesing. Nye tilbudsfiler lagrer ikke konstruerte produktnøkler. Andre tilbudsfelter som ID, tittel, pris, mengde, butikk, bilde og dato beholdes.
+## 4. Backend gjenbruker kategorier eller ber OpenAI om et forslag
 
-## Flere kategorier og automatisk arv
+Backend normaliserer tilbudstittelen og bruker den som nøkkel i SQLite. Originaltittelen beholdes. Tilbud med samme normaliserte navn deler kategorisering, også på tvers av butikker.
 
-Kategorier lagres med stabil `id`, `name` og valgfri `parentId`. Samme navn kan forekomme under forskjellige foreldre; oppslag og koblinger bruker ID, ikke kategorinavn.
+Ved oppdatering sendes produkter som mangler en lagret klassifisering til OpenAI i grupper på opptil 30. Modellen foreslår 1–3 direkte kategorier. Usikre eller ugyldige resultater flagges for kontroll. AI-kategorisering krever `OPENAI_API_KEY` og kan slås av med `SKIP_AI=true`. [Kategorisering](backend/core/src/services/categoryService.ts) · [AI-kall](backend/core/src/services/aiCategorization.ts)
 
-Et normalisert varenavn har en liste med direkte kategori-ID-er. Alle foreldre beregnes når kategoriene leses. Dermed fungerer også filtre på overordnede kategorier.
+## 5. Backend setter sammen det nettleseren trenger
 
-Eksempel med eksisterende kategorinavn:
+Ved `GET /api/offers` leser backend tilbud fra butikkfilene og slår opp klassifiseringene i SQLite. Svaret inneholder direkte kategorier, arvede overkategorier og kontrollstatus. Sidevisning bruker de lagrede dataene. [Tilbudstjeneste](backend/core/src/services/offerService.ts) · [API-ruter](backend/rest/src/routes/offers.ts)
 
-```text
-vegetarlasagne
-  ├─ Ferdigretter → Middag (arves)
-  └─ Vegetar
-```
+## 6\. Brukeren finner tilbud på nettsiden
 
-«Ferdigretter» under «Middag» er beholdt fra den eksisterende kategorilisten. «Vegetar» er lagt til som selvstendig kategori. Kategorier kan ha flere nivåer. Sykluser, ukjente foreldre og duplikater under samme forelder avvises.
+Forsiden viser antall lagrede tilbud og hvor mange butikkjeder de kommer fra. På `/tilbud` kan brukeren velge mellom **Beste tilbud** og **Alle tilbud**, søke i varenavn, beskrivelse, butikk og kategorinavn, velge butikker og kategorier og sortere på pris.
 
-Bare direkte kategorier lagres. Velges både en forelder og dens underkategori, beholdes bare underkategorien som direkte kobling. Omdøping beholder ID-en og alle koblinger. Flytting endrer arvede kategorier automatisk. Ved sletting merkes berørte navn for kontroll. Flytt eller slett underkategoriene før du sletter en forelder.
+**Beste tilbud** velger opptil ti varer. Når førpris finnes, rangeres de etter prosentvis rabatt, deretter spart beløp i kroner og til slutt laveste pris. Hvis ingen varer kvalifiserer, brukes et tilfeldig utvalg av tilbud med positiv pris. Tilbudskortene viser blant annet vare, butikk, pris og eventuell førpris og rabatt. Selv om forsiden bruker teksten «Tilbud denne uka», teller den de lagrede tilbudene. Tilbudsvisningen filtrerer heller ikke automatisk bort varer etter utløpsdato. Forsiden (frontend/src/pages/HomePage.tsx) · Tilbudssiden (frontend/src/pages/OffersPage.tsx) · Tilbudskort (frontend/src/components/grocery/offer-card.tsx)
 
-## AI og gjenbruk
+## 7\. Administratoren retter klassifiseringer før neste oppdatering
 
-```mermaid
-flowchart TD
-    A[Manuell oppdatering] --> B[Tjek API]
-    B --> C[(Tilbudsfiler: original title)]
-    C --> D[Normaliser title i kode]
-    D --> E{Finnes normalizedName i SQLite?}
-    E -->|Ja| F[Gjenbruk direkte kategorier]
-    E -->|Nei| G[Samle unike navn]
-    G --> H[OpenAI: 1–3 direkte kategorier]
-    H --> I[Valider ID-er og sikkerhetsverdi]
-    I --> J[(SQLite: klassifisering og kategorikoblinger)]
-    J --> F
-    F --> K[Beregn alle foreldre]
-    K --> L[Tilbudsside og kategorifiltre]
-    J --> M[Manuell kontroll]
-    M --> J
-```
-
-- Identiske normaliserte navn i samme oppdatering sendes bare én gang.
-- AI returnerer `normalizedName`, `categoryIds` og `confidence` (0–1).
-- Kun eksisterende kategori-ID-er godtas. 1–3 forslag kreves; ukjente ID-er, duplikater og ugyldig sikkerhetsverdi avvises.
-- Under 0,90 merkes for kontroll. Modellens egen sikkerhet er ikke dokumentert treffsikkerhet.
-- Usikre, tomme og ugyldige svar lagres for kontroll og sendes ikke automatisk på nytt neste uke.
-- Ved teknisk API-feil feiler oppdateringen; ubesvarte navn kan forsøkes ved neste manuelle oppdatering.
-- AI overskriver ikke en eksisterende klassifisering, heller ikke en manuell rettelse som gjøres mens AI-kallet pågår.
-- Foreldre velges ikke av AI; de beregnes av koden.
-
-## Lagring og migrering
-
-| Data | Plassering |
-| --- | --- |
-| Tilbud per butikk | backend/persistence/src/resources/offers/*_offers.json |
-| Klassifisering, kategorier, koblinger og oppdateringsstatus | persistence/data/mattilbud.db |
-| Gammelt kategorihierarki, kun førstegangsimport | backend/persistence/src/resources/categories.json |
-| Butikker og Tjek-ID-er | backend/rest/src/config/stores.ts |
-
-SQLite-tabeller:
-
-- `categories`: kategori-ID, navn og forelder.
-- `classifications`: ett oppslag per normalizedName, kilde og kontrollstatus.
-- `classification_categories`: mange-til-mange-kobling mellom navn og direkte kategorier.
-- `category_migration_conflicts`: eldre rader ved migreringskonflikter, for sporbarhet.
-- `schema_migrations`: versjon og migreringsrapport.
-
-Migreringen er additiv og transaksjonell. Den tar databasebackup og beholder `category_cache` og andre gamle tabeller som arkiv. De gamle tabellene brukes ikke til aktive oppslag. Manuelle rader prioriteres over AI. Motstridende kategoriseringer innen den prioriterte gruppen merkes for kontroll; ingen gamle kategoriseringer sendes til AI under migrering.
-
-Resultat fra den lokale databasen: 2 582 gamle rader → 2 195 normaliserte navn. 115 manuelle rader er samlet i 107 manuelle navn. 44 navnekonflikter; totalt 46 navn krevde kontroll ved migrering. Dette er et historisk øyeblikksbilde, ikke løpende statistikk.
-
-Fra backend:
-
-- `npm run categories:preview`: prøv migrering på en midlertidig databasekopi og vis rapport/integritetskontroll.
-- `npm run categories:migrate`: bruk migreringen på konfigurert database. Gjentatt kjøring endrer ikke allerede migrerte data.
-
-Serveroppstart utfører samme migrering ved behov. Ikke kjør gammel og ny backend samtidig mot samme database. `DB_PATH`, `OFFERS_DIR` og `CATEGORIES_FILE` kan overstyres for isolerte miljøer. Etter migrering redigeres kategorier via appen, ikke JSON-filen.
-
-## Viktige filer
-
-| Ansvar | Fil |
-| --- | --- |
-| Normalisering | backend/core/src/utils/normalizeTitle.ts |
-| Migrering | backend/core/src/db/categoryMigration.ts |
-| Klassifiseringsoppslag | backend/core/src/db/categoryCacheRepo.ts |
-| Kategorihierarki og validering | backend/core/src/config/categories.ts |
-| AI-instruksjon og svarvalidering | backend/core/src/services/aiCategorization.ts |
-| Gjenbruk og koordinering | backend/core/src/services/categoryService.ts |
-| Oppdateringsjobb | backend/core/src/services/offerUpdateService.ts |
-| API | backend/rest/src/routes/offers.ts |
-| Tilbudsvisning | frontend/src/pages/OffersPage.tsx |
-| Manuell kontroll | frontend/src/components/AdminReview.tsx |
-| Flerkategorivalg | frontend/src/components/CategoryPicker.tsx |
-| Kategoriadministrasjon | frontend/src/components/CategoryManager.tsx |
-
-## API
-
-| Metode | Adresse | Bruk |
-| --- | --- | --- |
-| GET | /api/offers | Lagrede tilbud, eventuelt ?store=Meny |
-| POST | /api/offers/update | Hent og kategoriser |
-| GET | /api/offers/review | Lagrede tilbud som trenger kontroll |
-| GET | /api/classifications/review | Alle navn som trenger kontroll, inkludert historiske |
-| POST | /api/offers/categorize | `{normalizedName, categoryIds: [...]}` |
-| GET | /api/categories | `{categories: [{id,name,parentId}]}` |
-| POST | /api/categories | Opprett med `{name,parentId}` |
-| PUT | /api/categories/:id | Endre navn/forelder |
-| DELETE | /api/categories/:id | Slett en kategori uten barn |
-| GET | /api/admin/migration | Historisk migreringsrapport |
-
-Tilbudssvar har `normalizedName`, `categoryIds` (direkte), `effectiveCategoryIds` (inkludert foreldre), `categories`, `categorySource`, `categoryConfidence`, `needsReview` og `reviewReason`. Gamle kategoriendepunkter basert på hoved-/underkategorinavn er erstattet av ID-baserte endepunkter.
-
-## Kontroll og begrensninger
-
-`npm test` og `npm run build` i backend; `npm run build` i frontend. Testene bruker egne databaser, lokale HTTP-kall og mockede AI-/Tjek-kall. Ingen eksterne AI-kall gjøres i testene.
-
-Navnebasert gjenbruk er ingen sikker produktidentitet: generiske navn kan dekke forskjellige produkter. AI skal ikke gjette vegetar eller andre egenskaper uten grunnlag. Komplett katalogdekning, gyldighetsfiltrering og målt kategoriseringskvalitet gjenstår. Appen er satt opp for lokal bruk og har ikke serverautentisering.
+I `/admin` kan administratoren gjennomgå kategoriseringer som trenger kontroll og lagre manuelle rettelser. Rettelsene lagres i SQLite og gjenbrukes ved neste tilbudsoppdatering. Administratoren kan også be om et nytt AI-forsøk for tidligere AI-resultater som trenger gjennomgang. Kategorihierarkiet administreres på `/kategorier`. [Kontrollkø](frontend/src/components/AdminReview.tsx) · [Kategoriadministrasjon](frontend/src/components/CategoryManager.tsx)

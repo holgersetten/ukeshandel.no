@@ -7,9 +7,7 @@ import { migrateCategories } from './categoryMigration';
 // Singleton connection
 let db: Database.Database | null = null;
 
-/**
- * Henter eller oppretter singleton DB-connection
- */
+// Henter eller oppretter singleton DB-connection
 export function getDb(): Database.Database {
     if (!db) {
         const dbPath = config.dbPath;
@@ -32,9 +30,7 @@ export function getDb(): Database.Database {
     return db;
 }
 
-/**
- * Lukker DB-connection (vanligvis ikke nødvendig i dev, men nyttig ved testing/shutdown)
- */
+// Lukker DB-connection (vanligvis ikke nødvendig i dev, men nyttig ved testing/shutdown)
 export function closeDb(): void {
     if (db) {
         db.close();
@@ -43,12 +39,31 @@ export function closeDb(): void {
     }
 }
 
-/**
- * Initialiserer database: lager tabeller og triggers hvis de ikke finnes
- */
+// Initialiserer database: lager tabeller og triggers hvis de ikke finnes
 export function initDb(): void {
     const database = getDb();
     
     migrateCategories(database);
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS product_ingredients (
+        normalized_name TEXT PRIMARY KEY,
+        ingredient_key TEXT
+      );
+      CREATE TABLE IF NOT EXISTS offer_image_classifications (
+        normalized_name TEXT NOT NULL REFERENCES classifications(normalized_name) ON DELETE CASCADE,
+        offer_key TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('categorized', 'ignored', 'uncategorized')),
+        review_reason TEXT,
+        PRIMARY KEY (normalized_name, offer_key)
+      );
+      CREATE TABLE IF NOT EXISTS offer_image_categories (
+        normalized_name TEXT NOT NULL,
+        offer_key TEXT NOT NULL,
+        category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+        PRIMARY KEY (normalized_name, offer_key, category_id),
+        FOREIGN KEY (normalized_name, offer_key)
+          REFERENCES offer_image_classifications(normalized_name, offer_key) ON DELETE CASCADE
+      );
+    `);
     console.log('✅ Database tables and triggers initialized');
 }
