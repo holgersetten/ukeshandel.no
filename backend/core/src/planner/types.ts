@@ -12,6 +12,7 @@ export interface Recipe {
   /** Number of servings the ingredient amounts are for. */
   servings: number;
   timeMinutes: number;
+  vegetarian?: boolean;
   ingredients: readonly RecipeIngredient[];
   steps: readonly string[];
 }
@@ -36,6 +37,7 @@ export interface PlannerPreferences {
   lockedMeals?: readonly PlannedMeal[];
   excludedRecipeIds?: readonly string[];
   excludedIngredientKeys?: readonly string[];
+  vegetarianOnly?: boolean;
 }
 
 export interface PlannerInput {
