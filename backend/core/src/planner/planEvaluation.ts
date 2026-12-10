@@ -134,9 +134,10 @@ export function evaluatePlan(
     throw new RangeError('Planens kostnad er utenfor tallområdet.');
   }
   const isFullyPriced = unpricedIngredients.length === 0;
+  const totalCost = offerCost + estimatedCost;
   return {
     meals, currency: 'NOK', shoppingList, offerCost, estimatedCost, leftoverValue, unpricedIngredients,
-    priceCoverage: isFullyPriced ? 1 : null,
+    priceCoverage: isFullyPriced && totalCost > 0 ? offerCost / totalCost : null,
     objectiveValue: isFullyPriced ? weightedCost : null,
   };
 }

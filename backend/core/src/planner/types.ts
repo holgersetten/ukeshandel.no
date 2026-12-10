@@ -48,13 +48,11 @@ export interface PlannedMeal {
 }
 
 export interface WeeklyPlan {
-  /** Dinners in serving order. */
-  meals: readonly PlannedMeal[];
+  meals: readonly PlannedMeal[]; // Dinners in serving order
   currency: string;
   offerCost: number;
   estimatedCost: number;
-  /** Price coverage between 0 and 1, or null when any required price is missing. */
-  priceCoverage: number | null;
-  /** Requirements for which no price is available. */
-  unpricedIngredients: readonly RecipeIngredient[];
+  priceCoverage: number | null; //  If 80kr offer + 20 kr estimated = 0.8 coverage
+  unpricedIngredients: readonly RecipeIngredient[]; // Requirements for which no price is available
+
 }

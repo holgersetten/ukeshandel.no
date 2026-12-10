@@ -21,7 +21,7 @@ test('scales meals, aggregates needs and applies both costs and penalties', () =
   }, {conversions:{gulrot:{gramsPerPiece:100}}});
   assert.deepEqual(result.meals,meals);
   assert.deepEqual([result.offerCost,result.estimatedCost,result.leftoverValue,result.priceCoverage,result.objectiveValue],
-    [40,25,10,1,95]);
+    [40,25,10,40 / 65,95]);
   assert.equal(result.shoppingList.length,2);
   const [carrots, cream] = result.shoppingList;
   assert.equal(carrots.amount,600);
@@ -64,9 +64,30 @@ test('handles repeated meals and configurable pantry exclusions including plans 
   assert.equal(evaluatePlan(meals,data).shoppingList[0].amount,3);
   const empty = evaluatePlan(meals,data,{pantryIngredientKeys:['egg']});
   assert.deepEqual(empty.shoppingList,[]);
-  assert.equal(empty.priceCoverage,1);
+  assert.equal(empty.priceCoverage,null);
   assert.equal(empty.objectiveValue,0);
 });
+
+const coverageCases = [
+  {label:'offers cover 800 of 1000 kroner',offerPrice:800,estimatePrice:200,coverage:0.80},
+  {label:'the entire cost is estimated',estimatePrice:500,coverage:0},
+  {label:'the entire cost is from offers',offerPrice:500,coverage:1},
+  {label:'an ingredient has no price',offerPrice:800,missingPrice:true,coverage:null},
+  {label:'all ingredients have a zero price',offerPrice:0,estimatePrice:0,coverage:null},
+];
+for (const {label,offerPrice,estimatePrice,missingPrice,coverage} of coverageCases) {
+  test(`price coverage when ${label}`, () => {
+    const ingredients = [];
+    if (offerPrice !== undefined) ingredients.push(ingredient('gulrot',100));
+    if (estimatePrice !== undefined || missingPrice) ingredients.push(ingredient('potet',100));
+    const result = evaluatePlan([{recipeId:'middag',servings:1}], {
+      recipes:[recipe('middag',1,ingredients)],
+      offers:offerPrice === undefined ? [] : [pack('gulrot',100,offerPrice)],
+      priceEstimates:estimatePrice === undefined ? [] : [estimate('potet',100,estimatePrice)],
+    });
+    assert.equal(result.priceCoverage,coverage);
+  });
+}
 
 test('surfaces missing conversions for mixed recipe measures of one ingredient', () => {
   const data = {
