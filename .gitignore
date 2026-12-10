@@ -15,10 +15,8 @@ backend/persistence/src/resources/archive/
 
 # Environment variables
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # Logs
 logs/
@@ -61,4 +59,5 @@ dist/
 build/
 
 # Other
-ToDo.txt
+/ToDo.txt
+backend/experiments/

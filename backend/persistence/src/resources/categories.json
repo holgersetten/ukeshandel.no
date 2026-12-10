@@ -6,6 +6,7 @@
     "Ris og korn",
     "Supper og grøt",
     "Vegetar og vegansk",
+    "Middagssett",
     "Taco og tex-mex",
     "Middagstilbehør"
   ],
@@ -50,6 +51,7 @@
     "Knekkebrød og riskaker",
     "Lefser og lomper",
     "Burger- og pølsebrød",
+    "Pizzabunn og deig",
     "Boller og søtbakst"
   ],
   "Pålegg og frokost": [
@@ -57,7 +59,7 @@
     "Fiskepålegg",
     "Leverpostei og posteier",
     "Syltetøy og honning",
-    "Frokostblandinger og müsli",
+    "Frokostblandinger, havregryn og müsli",
     "Andre pålegg"
   ],
   "Matlaging og baking": [
@@ -72,6 +74,7 @@
   "Snacks og søtsaker": [
     "Sjokolade",
     "Godteri og pastiller",
+    "Protein- og energibarer",
     "Potetgull og snacks",
     "Nøtter og tørket frukt",
     "Kjeks og kaker",
@@ -92,6 +95,5 @@
     "Iskaffe og iste",
     "Øl og cider",
     "Andre drikker"
-  ],
-  "Øvrige varer": []
+  ]
 }
