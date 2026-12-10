@@ -62,5 +62,6 @@ build/
 /railway-backup/
 
 # Other
-/ToDo.txt
+/todo.txt
 backend/experiments/
+/mealplanner.md
