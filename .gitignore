@@ -58,6 +58,9 @@ Thumbs.db
 dist/
 build/
 
+# Railway
+/railway-backup/
+
 # Other
 /ToDo.txt
 backend/experiments/
