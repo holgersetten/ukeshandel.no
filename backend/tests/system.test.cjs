@@ -141,6 +141,53 @@ test('AI parser rejects every row for a duplicated product name',()=>{
     assert.deepEqual([...results.keys()],['b']);
   }
 });
+test('image pass runs after text and scopes identical names to their own offers',async()=>{
+  process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
+  const first={title:'Bilde pakkedeal',offerId:'one',imageUrl:'https://example.com/one.jpg'};
+  const second={...first,offerId:'two',imageUrl:'https://example.com/two.jpg'};
+  const noImage={title:'Bilde uten URL'};
+  const categorized={title:'Bilde kategorisert',imageUrl:first.imageUrl};
+  const text=mock.method(ai,'batchCategorizeWithAI',async products=>new Map(products.map(product=>[
+    product.normalizedName, product.title===categorized.title
+      ? {status:'categorized',categoryIds:[id('Melk')],ingredientKey:null}
+      : {status:'uncategorized',categoryIds:[],ingredientKey:null},
+  ])));
+  const image=mock.method(ai,'categorizeImageBatch',async products=>{
+    assert.equal(text.mock.callCount(),1);
+    assert.equal(products.length,1);
+    assert.equal(products[0].normalizedName,'bilde pakkedeal');
+    return new Map([[products[0].normalizedName,products[0].imgUrl===first.imageUrl
+      ? {status:'categorized',categoryIds:[id('Ost')]}
+      : {status:'ignored',categoryIds:[]}]]);
+  });
+  const input=[first,second,noImage,categorized];
+  const [picked,ignored,pending]=await service.categorizeOffers(input);
+  assert.deepEqual(picked.categoryIds,[id('Ost')]);
+  assert.equal(ignored.status,'ignored');
+  assert.equal(ignored.ingredientKey,null);
+  assert.equal(pending.needsReview,true);
+  assert.equal(service.categorizeOffer({...first,offerId:'three'}).status,'uncategorized');
+  await service.categorizeOffers(input);
+  assert.equal(text.mock.callCount(),1);
+  assert.equal(image.mock.callCount(),2);
+  assert.ok(!service.getHistoricalReview(input.map(offer=>service.categorizeOffer(offer))).some(row=>row.normalizedName==='bilde pakkedeal'));
+});
+
+test('image requests send low-detail image parts and omit ingredient classification',async()=>{
+  process.env.OPENAI_API_KEY='test';
+  const {OpenAI}=require('openai');
+  const request=mock.method(OpenAI.Chat.Completions.prototype,'create',async payload=>{
+    const [,user]=payload.messages;
+    assert.equal(JSON.parse(user.content[0].text).products[0].needsIngredient,false);
+    assert.deepEqual(user.content[2],{type:'image_url',image_url:{url:'https://example.com/item.jpg',detail:'low'}});
+    return {choices:[{message:{content:JSON.stringify({results:[
+      {normalizedName:'bilde test',status:'categorized',categoryIds:[id('Melk')],ingredientKey:'melk'},
+    ]})}}]};
+  });
+  const result=await ai.categorizeImageBatch([{normalizedName:'bilde test',imgUrl:'https://example.com/item.jpg'}]);
+  assert.equal(request.mock.callCount(),1);
+  assert.deepEqual(result.get('bilde test'),{status:'categorized',categoryIds:[id('Melk')]});
+});
 test('ignored AI results keep no category and do not enter review or retry',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
   const {saveIngredientKey,getIngredientKey}=require('../core/src/db/productIngredientRepo');

@@ -4,7 +4,6 @@ import offerService from '../../../core/src/services/offerService';
 import categoryService from '../../../core/src/services/categoryService';
 import { updateOffers } from '../../../core/src/services/offerUpdateService';
 import { getCategories, saveCategory, deleteCategory } from '../../../core/src/config/categories';
-import * as cache from '../../../core/src/db/categoryCacheRepo';
 import { getDb } from '../../../core/src/db/db';
 
 const router = Router();
@@ -124,8 +123,10 @@ router.post('/offers/update', requireAdminApiKey, async (_req,res) => {
 
 
 // henter alle lagrede kategoriseringer som trenger gjennomgang
-router.get('/classifications/review', (_req,res) => {
-  res.json({classifications:cache.getAll().filter(c=>c.needsReview)});
+router.get('/classifications/review', async (_req,res) => {
+  try {
+    res.json({classifications:categoryService.getHistoricalReview(await offerService.getAllOffers())});
+  } catch(error) { fail(res,error,500); }
 });
 
 

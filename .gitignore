@@ -59,3 +59,6 @@ Thumbs.db
 # Build directories
 dist/
 build/
+
+# Other
+ToDo.txt

@@ -48,7 +48,22 @@ export function initDb(): void {
       CREATE TABLE IF NOT EXISTS product_ingredients (
         normalized_name TEXT PRIMARY KEY,
         ingredient_key TEXT
-      )
+      );
+      CREATE TABLE IF NOT EXISTS offer_image_classifications (
+        normalized_name TEXT NOT NULL REFERENCES classifications(normalized_name) ON DELETE CASCADE,
+        offer_key TEXT NOT NULL,
+        status TEXT NOT NULL CHECK(status IN ('categorized', 'ignored', 'uncategorized')),
+        review_reason TEXT,
+        PRIMARY KEY (normalized_name, offer_key)
+      );
+      CREATE TABLE IF NOT EXISTS offer_image_categories (
+        normalized_name TEXT NOT NULL,
+        offer_key TEXT NOT NULL,
+        category_id TEXT NOT NULL REFERENCES categories(id) ON DELETE CASCADE,
+        PRIMARY KEY (normalized_name, offer_key, category_id),
+        FOREIGN KEY (normalized_name, offer_key)
+          REFERENCES offer_image_classifications(normalized_name, offer_key) ON DELETE CASCADE
+      );
     `);
     console.log('✅ Database tables and triggers initialized');
 }
