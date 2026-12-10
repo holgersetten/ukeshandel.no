@@ -22,6 +22,7 @@ export function migrateCategories(db: Database.Database) {
 
     if (columns.length && !columns.some(column => column.name === 'attempts')) db.exec('ALTER TABLE classifications ADD COLUMN attempts INTEGER NOT NULL DEFAULT 0');
     
+    syncCategoryStatuses(db);
     return;
   }
 
@@ -127,5 +128,39 @@ export function migrateCategories(db: Database.Database) {
     db.prepare('INSERT INTO schema_migrations VALUES (?,?)').run('normalized-categories-v1', JSON.stringify(report));
     
     console.log('Kategorimigrering:', report);
+  })();
+  syncCategoryStatuses(db);
+}
+
+function syncCategoryStatuses(db: Database.Database) {
+  db.transaction(() => {
+    if (db.prepare('SELECT 1 FROM schema_migrations WHERE name = ?').get('category-status-v1')) return;
+
+    db.exec(`
+      ALTER TABLE classifications ADD COLUMN status TEXT NOT NULL DEFAULT 'uncategorized'
+        CHECK(status IN ('categorized', 'ignored', 'uncategorized'));
+      UPDATE classifications SET status='categorized'
+        WHERE EXISTS (SELECT 1 FROM classification_categories cc
+          WHERE cc.normalized_name=classifications.normalized_name);
+    `);
+
+    const tree = JSON.parse(fs.readFileSync(config.categoriesFile, 'utf8')) as Record<string, string[]>;
+    const category = db.prepare('SELECT id FROM categories WHERE name=? AND parent_id IS ?');
+    const insert = db.prepare('INSERT INTO categories(id,name,parent_id) VALUES (?,?,?)');
+    for (const [main, children] of Object.entries(tree)) {
+      if (main === 'Ignored' || main === 'Ukategorisert') continue;
+      const existing = category.get(main, null) as {id:string} | undefined;
+      const parentId = existing?.id ?? idFor(null, main);
+      if (!existing) insert.run(parentId, main, null);
+      if (main === 'Pålegg og frokost' && children.includes('Frokostblandinger, havregryn og müsli')) {
+        db.prepare('UPDATE categories SET name=? WHERE name=? AND parent_id=?')
+          .run('Frokostblandinger, havregryn og müsli', 'Frokostblandinger og müsli', parentId);
+      }
+      for (const child of children) {
+        if (!category.get(child, parentId)) insert.run(idFor(parentId, child), child, parentId);
+      }
+    }
+
+    db.prepare('INSERT INTO schema_migrations VALUES (?,?)').run('category-status-v1', '{}');
   })();
 }

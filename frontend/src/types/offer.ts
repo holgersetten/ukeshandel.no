@@ -1,8 +1,10 @@
 ﻿export interface Category { id: string; name: string; parentId: string | null }
+export type ClassificationStatus = 'categorized' | 'ignored' | 'uncategorized';
 export interface Classification {
   normalizedName: string;
   categoryIds: string[];
   source: 'manual' | 'ai';
+  status: ClassificationStatus;
   needsReview: boolean;
   confidence: number | null;
   reviewReason: string | null;
@@ -29,6 +31,7 @@ export interface Offer {
   normalizedName: string;
   categoryIds: string[];
   effectiveCategoryIds: string[];
+  status: ClassificationStatus;
   ingredientKey: string | null;
   categories: Category[];
   categorySource: string;

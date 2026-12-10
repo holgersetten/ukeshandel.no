@@ -35,7 +35,8 @@ router.post('/admin/auth', requireAdminApiKey, (_req,res) => res.json({success:t
 router.get('/offers', async (req, res) => {
 
   try {
-    const offers = typeof req.query.store === 'string' ? await offerService.getOffersByStore(req.query.store) : await offerService.getAllOffers();
+    const allOffers = typeof req.query.store === 'string' ? await offerService.getOffersByStore(req.query.store) : await offerService.getAllOffers();
+    const offers = allOffers.filter(offer => offer.status === 'categorized');
     res.json({ offers, count: offers.length });
 
   } catch(error) { fail(res,error,500); }

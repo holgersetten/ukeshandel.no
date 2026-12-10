@@ -18,7 +18,9 @@ class CategoryService {
     const categoryIds = entry?.categoryIds || [];
     const effectiveCategoryIds = withAncestors(categoryIds);
 
-    return { normalizedName, ingredientKey: getIngredientKey(normalizedName) ?? null, categoryIds, effectiveCategoryIds,
+    const status = entry?.status ?? 'uncategorized';
+    const ingredientKey = status === 'ignored' ? null : getIngredientKey(normalizedName) ?? null;
+    return { normalizedName, status, ingredientKey, categoryIds, effectiveCategoryIds,
       categories: getCategories().filter(c => effectiveCategoryIds.includes(c.id)),
       categorySource: entry?.source || 'unknown', categoryConfidence: entry?.confidence ?? null,
       needsReview: entry?.needsReview ?? true, reviewReason: entry?.reviewReason ?? null };
@@ -47,6 +49,7 @@ class CategoryService {
       const normalizedName = normalizeTitle(offer.title);
       if (!normalizedName || missing.has(normalizedName)) continue;
       const cached = cache.get(normalizedName);
+      if (cached?.status === 'ignored') continue;
       const needsCategory = !cached;
       const needsIngredient = getIngredientKey(normalizedName) === undefined && cached?.reviewReason !== missingResponse;
       if (needsCategory || needsIngredient) {
@@ -64,13 +67,15 @@ class CategoryService {
      
       for (const { normalizedName: name, needsCategory, needsIngredient } of batch) {
         const result = results.get(name);
-        if (needsIngredient && result?.ingredientKey !== undefined) saveIngredientKey(name, result.ingredientKey);
+        if (needsIngredient && result?.status !== 'ignored' && result?.ingredientKey !== undefined) {
+          saveIngredientKey(name, result.ingredientKey);
+        }
         if (!needsCategory) continue;
         const ids = result?.categoryIds;
         let reviewReason: string | null = null;
         if (!ids) reviewReason = missingResponse;
-        else if (!ids.length) reviewReason = 'KI fant ingen passende kategori';
-        cache.save(name, ids ?? [], 'ai', null, reviewReason);
+        else if (!ids.length && result?.status !== 'ignored') reviewReason = 'KI fant ingen passende kategori';
+        cache.save(name, ids ?? [], 'ai', null, reviewReason, result?.status);
       }
     }
   }
@@ -81,6 +86,7 @@ class CategoryService {
   }
 
   retryCategory(normalizedName: string) {
+    if (cache.get(normalizedName)?.status === 'ignored') throw new Error('Ignorerte varer kategoriseres ikke på nytt');
     cache.remove(normalizedName);
   }
 

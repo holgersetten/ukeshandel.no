@@ -50,7 +50,8 @@ test('migration preserves manual decisions, marks conflicts and creates a backup
 test('fresh database and empty cache migrate without price tables',()=>{
   const fresh=new Database(':memory:');fresh.pragma('foreign_keys=ON');
   require('../core/src/db/categoryMigration').migrateCategories(fresh);
-  assert.equal(fresh.prepare('SELECT count(*) AS n FROM categories').get().n,80);
+  const tree=JSON.parse(fs.readFileSync(process.env.CATEGORIES_FILE,'utf8'));
+  assert.equal(fresh.prepare('SELECT count(*) AS n FROM categories').get().n,Object.values(tree).reduce((total, children)=>total+1+children.length,0));
   assert.equal(fresh.prepare("SELECT name FROM sqlite_master WHERE name='price_history'").get(),undefined);fresh.close();
 });
 test('two direct categories inherit their ancestors; title and source offer fields remain untouched',async()=>{
@@ -115,27 +116,48 @@ test('invalid/missing AI answer is reviewed rather than repeatedly billed',async
 });
 test('AI validation accepts empty categories and rejects unknown IDs, excess categories and duplicate IDs',()=>{
   const product=[{normalizedName:'a',title:'A'}];
-  const parse=row=>ai.parseResults(JSON.stringify({results:[{normalizedName:'a',...row}]}),product);
+  const parse=row=>ai.parseResults(JSON.stringify({results:[{normalizedName:'a',status:row.categoryIds?.length===0?'uncategorized':'categorized',...row}]}),product);
   assert.equal(parse({categoryIds:['fake']}).size,0);
   assert.equal(parse({categoryIds:['Ris og korn']}).size,0);
   assert.equal(parse({categories:[id('Ris og korn')]}).size,0);
-  assert.deepEqual(parse({categoryIds:[]}).get('a'),{categoryIds:[]});
+  assert.deepEqual(parse({categoryIds:[]}).get('a'),{status:'uncategorized',categoryIds:[]});
+  assert.deepEqual(parse({status:'ignored',categoryIds:[],ingredientKey:'potet'}).get('a'),{status:'ignored',categoryIds:[]});
+  assert.equal(parse({status:'ignored',categoryIds:[id('Melk')]}).size,0);
+  assert.equal(parse({status:'categorized',categoryIds:[]}).size,0);
   assert.deepEqual(parse({ingredientKey:'potet'}).get('a'),{ingredientKey:'potet'});
   assert.deepEqual(parse({categoryIds:['fake'],ingredientKey:'potet'}).get('a'),{ingredientKey:'potet'});
-  assert.deepEqual(parse({categoryIds:[],ingredientKey:'poteter'}).get('a'),{categoryIds:[]});
+  assert.deepEqual(parse({categoryIds:[],ingredientKey:'poteter'}).get('a'),{status:'uncategorized',categoryIds:[]});
   assert.equal(parse({categoryIds:[id('Ris og korn'),id('Pasta og nudler'),id('Melk'),id('Vegetar og vegansk')]}).size,0);
   assert.equal(parse({categoryIds:[id('Ris og korn'),id('Ris og korn')]}).size,0);
   assert.deepEqual(parse({categoryIds:[id('Middag og ferdigmat'),id('Ferdigretter'),id('Vegetar og vegansk')]}).get('a').categoryIds,[id('Ferdigretter'),id('Vegetar og vegansk')]);
 });
 test('AI parser rejects every row for a duplicated product name',()=>{
   const products=[{normalizedName:'a',title:'A'},{normalizedName:'b',title:'B'}];
-  const valid={normalizedName:'a',categoryIds:[id('Ris og korn')]};
+  const valid={normalizedName:'a',status:'categorized',categoryIds:[id('Ris og korn')]};
   const invalid={...valid,categoryIds:['fake']};
   const other={...valid,normalizedName:'b'};
   for(const duplicates of [[valid,valid],[invalid,valid],[valid,invalid]]) {
     const results=ai.parseResults(JSON.stringify({results:[...duplicates,other]}),products);
     assert.deepEqual([...results.keys()],['b']);
   }
+});
+test('ignored AI results keep no category and do not enter review or retry',async()=>{
+  process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';
+  const {saveIngredientKey,getIngredientKey}=require('../core/src/db/productIngredientRepo');
+  saveIngredientKey('test tannkrem','potet');
+  const call=mock.method(ai,'batchCategorizeWithAI',async()=>new Map([
+    ['test tannkrem',{status:'ignored',categoryIds:[]}],
+  ]));
+  const input=[{title:'Test tannkrem'}];
+  await service.categorizeOffers(input);
+  const [offer]=await service.categorizeOffers(input);
+  assert.equal(offer.status,'ignored');
+  assert.equal(offer.ingredientKey,null);
+  assert.equal(getIngredientKey(offer.normalizedName),undefined);
+  assert.deepEqual(offer.categoryIds,[]);
+  assert.equal(offer.needsReview,false);
+  assert.throws(()=>service.retryCategory(offer.normalizedName),/Ignorerte varer/);
+  assert.equal(call.mock.callCount(),1);
 });
 test('manual correction during an AI request wins',async()=>{
   process.env.SKIP_AI='false';process.env.OPENAI_API_KEY='test';

@@ -138,5 +138,8 @@ export function deleteCategory(id: string): void {
 
     db.prepare('DELETE FROM categories WHERE id=?')
       .run(id);
+    db.prepare(`UPDATE classifications SET status='uncategorized'
+      WHERE status='categorized' AND NOT EXISTS (SELECT 1 FROM classification_categories cc
+        WHERE cc.normalized_name=classifications.normalized_name)`).run();
   })();
 }
