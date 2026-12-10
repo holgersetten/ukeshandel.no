@@ -126,14 +126,15 @@ export function normalizeOfferQuantity(offer: Pick<PlannerOffer, 'size' | 'unit'
   throw new QuantityError('missing-package-size', 'Tilbudet mangler pakningsstørrelse eller enhet.');
 }
 
-function unitPrice(price: number | null, currency: string, quantity: NormalizedQuantity): NormalizedUnitPrice {
+export function normalizeUnitPrice(price: number | null, currency: string, quantity: NormalizedQuantity): NormalizedUnitPrice {
   if (currency.trim().toUpperCase() !== 'NOK') {
     throw new QuantityError('unsupported-currency', `Kan ikke beregne enhetspris i kroner fra ${currency}.`);
   }
-  if (price === null || !Number.isFinite(price) || price < 0 || !Number.isFinite(price / quantity.amount)) {
+  const amount = positiveAmount(quantity.amount);
+  if (price === null || !Number.isFinite(price) || price < 0 || !Number.isFinite(price / amount)) {
     throw new QuantityError('invalid-price', 'Prisen mangler eller kan ikke brukes til å beregne enhetspris.');
   }
-  return { pricePerUnit: price / quantity.amount, unit: quantity.unit, currency: 'NOK' };
+  return { pricePerUnit: price / amount, unit: quantity.unit, currency: 'NOK' };
 }
 
 export function normalizeOfferUnitPrice(
@@ -145,7 +146,7 @@ export function normalizeOfferUnitPrice(
   const pricedQuantity = targetUnit
     ? convertIngredientQuantity(quantity, targetUnit, offer.ingredientKey, conversions)
     : quantity;
-  return unitPrice(offer.price, offer.currency, pricedQuantity);
+  return normalizeUnitPrice(offer.price, offer.currency, pricedQuantity);
 }
 
 export function normalizeEstimatedUnitPrice(
@@ -153,5 +154,5 @@ export function normalizeEstimatedUnitPrice(
   targetUnit?: BaseUnit,
   conversions?: IngredientConversions,
 ): NormalizedUnitPrice {
-  return unitPrice(estimate.price, estimate.currency, normalizeIngredientQuantity(estimate, targetUnit, conversions));
+  return normalizeUnitPrice(estimate.price, estimate.currency, normalizeIngredientQuantity(estimate, targetUnit, conversions));
 }
