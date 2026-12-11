@@ -63,5 +63,9 @@ build/
 
 # Other
 /todo.txt
-backend/experiments/
+/backend/experiments/*
+!/backend/experiments/mealplanner-e2e/
+/backend/experiments/mealplanner-e2e/*
+!/backend/experiments/mealplanner-e2e/recipe_normalization/
+/backend/experiments/mealplanner-e2e/recipe_normalization/output/
 /mealplanner.md
