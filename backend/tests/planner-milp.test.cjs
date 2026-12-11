@@ -69,7 +69,7 @@ test('different quantity dimensions for one ingredient require a supplied conver
     recipe('a',[ingredient('gulrot')]),recipe('b',[ingredient('gulrot',1,'stk')]),
     recipe('c',[ingredient('potet')]),
   ],[offer('gulrot',10,200),offer('gulrot',2,1,'stk'),offer('potet',5)]);
-  const without = await compare(data);
+  const without = await compare(data,{conversions:{}});
   assert.deepEqual(ids(without),['b','c']);
   const withConversion = await compare(data,{conversions:{gulrot:{gramsPerPiece:100}}});
   assert.deepEqual(ids(withConversion),['a','b']);

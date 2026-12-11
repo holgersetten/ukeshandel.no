@@ -1,4 +1,5 @@
 import { studentModeConfig } from '../config/mealPlanner';
+import { ingredientConversionEstimates } from '../config/ingredientConversions';
 import { costFrontier, optimizePackageOptions, optimizePackages, type PackageOptimizationResult } from './packageOptimization';
 import {
   convertIngredientQuantity, normalizeEstimatedUnitPrice, normalizeIngredientQuantity, normalizeOfferQuantity,
@@ -11,6 +12,7 @@ export type IngredientNeed = RecipeIngredient & { unit: BaseUnit };
 
 export interface PlanEvaluationOptions {
   pantryIngredientKeys?: readonly string[];
+  /** Replaces standard ingredient conversion estimates when supplied. */
   conversions?: IngredientConversions;
   leftoverPenalty?: number;
   estimatedCostPenalty?: number;
@@ -32,7 +34,7 @@ export interface PlanEvaluation extends WeeklyPlan {
 
 export function evaluationSettings(options: PlanEvaluationOptions) {
   const {
-    pantryIngredientKeys = ['salt', 'sort-pepper', 'vann'], conversions,
+    pantryIngredientKeys = ['salt', 'sort-pepper', 'vann'], conversions = ingredientConversionEstimates,
     leftoverPenalty = studentModeConfig.leftoverPenalty,
     estimatedCostPenalty = studentModeConfig.estimatedCostPenalty,
   } = options;

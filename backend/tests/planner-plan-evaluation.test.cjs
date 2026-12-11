@@ -49,7 +49,7 @@ test('falls back to a compatible estimate when an offer cannot be normalized', (
     recipes:[recipe('middag',1,[ingredient('gulrot',400)])],
     offers:[pack('gulrot',2,10,'stk')],
     priceEstimates:[estimate('gulrot',1,30,'kg'),estimate('gulrot',1,20,'kg')],
-  }, {estimatedCostPenalty:0});
+  }, {estimatedCostPenalty:0,conversions:{}});
   assert.equal(result.estimatedCost,8);
   assert.equal(result.objectiveValue,8);
   assert.equal(result.shoppingList[0].pricing,'estimate');
@@ -94,6 +94,19 @@ test('surfaces missing conversions for mixed recipe measures of one ingredient',
     recipes:[recipe('suppe',1,[ingredient('gulrot',100)]),recipe('wok',1,[ingredient('gulrot',1,'stk')])],
     offers:[],priceEstimates:[],
   };
-  assert.throws(() => evaluatePlan([{recipeId:'suppe',servings:1},{recipeId:'wok',servings:1}],data),
+  assert.throws(() => evaluatePlan([{recipeId:'suppe',servings:1},{recipeId:'wok',servings:1}],data,{conversions:{}}),
     {code:'missing-conversion'});
+});
+
+test('uses standard ingredient estimates to match pieces, cloves and slices to weight offers', () => {
+  const result = evaluatePlan([{recipeId:'middag',servings:1}], {
+    recipes:[recipe('middag',1,[ingredient('gulrot',2,'stk'),ingredient('hvitlok',2,'fedd'),ingredient('brod',3,'skiver')])],
+    offers:[pack('gulrot',180,10),pack('hvitlok',55,5),pack('brod',400,20)],
+    priceEstimates:[],
+  });
+  assert.equal(result.offerCost,35);
+  assert.equal(result.priceCoverage,1);
+  assert.deepEqual(result.unpricedIngredients,[]);
+  assert.equal(result.shoppingList[1].amount,5);
+  assert.equal(result.shoppingList[2].amount,120);
 });

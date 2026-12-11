@@ -1,5 +1,7 @@
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
+const { ingredientConversionEstimates } = require('../core/src/config/ingredientConversions');
+const { getIngredientBank } = require('../core/src/config/ingredientKeys');
 const {
   QuantityError, normalizeQuantity, normalizeIngredientQuantity, normalizeOfferQuantity,
   normalizeOfferUnitPrice, normalizeEstimatedUnitPrice,
@@ -14,6 +16,27 @@ const conversions = {
   brod:{gramsPerRecipeUnit:{skive:35}},
 };
 const errorCode = code => error => error instanceof QuantityError && error.code === code;
+
+test('standard conversions refer to registered ingredients and are marked as estimates', () => {
+  const keys = new Set(Object.values(getIngredientBank()).flat().map(row => row.ingredientKey));
+  const recipes = require('../../persistence/data/oppskrifter-testsett.json');
+  for (const recipe of recipes) {
+    for (const ingredient of recipe.ingredients) assert.ok(keys.has(ingredient.ingredientKey),ingredient.ingredientKey);
+  }
+  for (const [key, conversion] of Object.entries(ingredientConversionEstimates)) {
+    assert.ok(keys.has(key),key);
+    assert.equal(conversion.estimated,true);
+    assert.ok(conversion.source.startsWith('https://'));
+  }
+  const flour = normalizeIngredientQuantity(
+    {ingredientKey:'hvetemel',amount:2,unit:'dl'},'g',ingredientConversionEstimates,
+  );
+  assert.equal(flour.unit,'g');
+  assert.ok(Math.abs(flour.amount - 110) < 1e-10);
+  assert.throws(() => normalizeIngredientQuantity(
+    {ingredientKey:'fiskeburger',amount:1,unit:'stk'},'g',ingredientConversionEstimates,
+  ),errorCode('missing-conversion'));
+});
 
 test('normalizes weight, volume and count to base units', () => {
   assert.deepEqual(normalizeQuantity(0.75,' KG '),{amount:750,unit:'g'});

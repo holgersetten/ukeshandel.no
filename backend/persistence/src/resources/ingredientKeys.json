@@ -1,351 +1,4071 @@
 {
   "Grønnsaker, poteter og sopp": [
-    {"ingredientKey": "potet", "displayName": "Potet"},
-    {"ingredientKey": "gulrot", "displayName": "Gulrot"},
-    {"ingredientKey": "gul-lok", "displayName": "Gul løk"},
-    {"ingredientKey": "rod-lok", "displayName": "Rødløk"},
-    {"ingredientKey": "hvitlok", "displayName": "Hvitløk"},
-    {"ingredientKey": "purrelok", "displayName": "Purreløk"},
-    {"ingredientKey": "vaarlok", "displayName": "Vårløk"},
-    {"ingredientKey": "brokkoli", "displayName": "Brokkoli"},
-    {"ingredientKey": "blomkal", "displayName": "Blomkål"},
-    {"ingredientKey": "hodekal", "displayName": "Hodekål"},
-    {"ingredientKey": "rodkal", "displayName": "Rødkål"},
-    {"ingredientKey": "spinat", "displayName": "Spinat"},
-    {"ingredientKey": "hjertesalat", "displayName": "Hjertesalat"},
-    {"ingredientKey": "isbergsalat", "displayName": "Isbergsalat"},
-    {"ingredientKey": "agurk", "displayName": "Agurk"},
-    {"ingredientKey": "tomat", "displayName": "Tomat"},
-    {"ingredientKey": "paprika", "displayName": "Paprika"},
-    {"ingredientKey": "squash", "displayName": "Squash"},
-    {"ingredientKey": "aubergine", "displayName": "Aubergine"},
-    {"ingredientKey": "sjampinjong", "displayName": "Sjampinjong"},
-    {"ingredientKey": "sotpotet", "displayName": "Søtpotet"},
-    {"ingredientKey": "sellerirot", "displayName": "Sellerirot"},
-    {"ingredientKey": "pastinakk", "displayName": "Pastinakk"},
-    {"ingredientKey": "reddik", "displayName": "Reddik"},
-    {"ingredientKey": "asparges", "displayName": "Asparges"},
-    {"ingredientKey": "kalrot", "displayName": "Kålrot"},
-    {"ingredientKey": "rosenkal", "displayName": "Rosenkål"},
-    {"ingredientKey": "rodbete", "displayName": "Rødbete"},
-    {"ingredientKey": "spisskal", "displayName": "Spisskål"},
-    {"ingredientKey": "kinakal", "displayName": "Kinakål"},
-    {"ingredientKey": "kantarell", "displayName": "Kantarell"},
-    {"ingredientKey": "erter", "displayName": "Erter"},
-    {"ingredientKey": "mais", "displayName": "Maiskorn"},
-    {"ingredientKey": "ruccola", "displayName": "Ruccola"},
-    {"ingredientKey": "wokgronnsaker", "displayName": "Wokgrønnsaker"},
-    {"ingredientKey": "rotgronnsaksblanding", "displayName": "Rotgrønnsaksblanding"},
-    {"ingredientKey": "ovnsbakte-gronnsaker", "displayName": "Ovnsbakte grønnsaker"},
-    {"ingredientKey": "salatblanding", "displayName": "Salatblanding"},
-    {"ingredientKey": "crispisalat", "displayName": "Crispisalat"},
-    {"ingredientKey": "beteblanding", "displayName": "Beteblanding"},
-    {"ingredientKey": "salatlok", "displayName": "Salatløk"}
+    {
+      "ingredientKey": "potet",
+      "displayName": "Potet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.01396,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gulrot",
+      "displayName": "Gulrot",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0199,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gul-lok",
+      "displayName": "Gul løk (inkl. salatløk)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0199,
+      "substitutions": [
+        "rod-lok",
+        "sjalottlok"
+      ]
+    },
+    {
+      "ingredientKey": "rod-lok",
+      "displayName": "Rødløk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0339,
+      "substitutions": [
+        "gul-lok",
+        "sjalottlok"
+      ]
+    },
+    {
+      "ingredientKey": "hvitlok",
+      "displayName": "Hvitløk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.135,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "purrelok",
+      "displayName": "Purreløk",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 12.1,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaarlok",
+      "displayName": "Vårløk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.23467,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "brokkoli",
+      "displayName": "Brokkoli",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 25.5,
+      "substitutions": [
+        "blomkal"
+      ]
+    },
+    {
+      "ingredientKey": "blomkal",
+      "displayName": "Blomkål",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 35.5,
+      "substitutions": [
+        "brokkoli"
+      ]
+    },
+    {
+      "ingredientKey": "hodekal",
+      "displayName": "Hodekål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.01692,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rodkal",
+      "displayName": "Rødkål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.02493,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spinat",
+      "displayName": "Spinat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2495,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hjertesalat",
+      "displayName": "Romanosalat og hjertesalat",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 16.45,
+      "substitutions": [
+        "isbergsalat"
+      ]
+    },
+    {
+      "ingredientKey": "isbergsalat",
+      "displayName": "Isbergsalat",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 28.5,
+      "substitutions": [
+        "hjertesalat"
+      ]
+    },
+    {
+      "ingredientKey": "agurk",
+      "displayName": "Agurk",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 34.9,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tomat",
+      "displayName": "Tomat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0742,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "paprika",
+      "displayName": "Paprika",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07083,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "squash",
+      "displayName": "Squash",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 27.6,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "aubergine",
+      "displayName": "Aubergine",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 29.8,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sjampinjong",
+      "displayName": "Sjampinjong",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0676,
+      "substitutions": [
+        "portobellosopp"
+      ]
+    },
+    {
+      "ingredientKey": "sotpotet",
+      "displayName": "Søtpotet",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 7.5,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sellerirot",
+      "displayName": "Sellerirot",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0878,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pastinakk",
+      "displayName": "Pastinakk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1195,
+      "substitutions": [
+        "persillerot"
+      ]
+    },
+    {
+      "ingredientKey": "reddik",
+      "displayName": "Reddik",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.36933,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "asparges",
+      "displayName": "Asparges",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2668,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kalrot",
+      "displayName": "Kålrot",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.02075,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rosenkal",
+      "displayName": "Rosenkål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11725,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rodbete",
+      "displayName": "Rødbete",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0898,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spisskal",
+      "displayName": "Spisskål",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 37.8,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kinakal",
+      "displayName": "Kinakål",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 34.9,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kantarell",
+      "displayName": "Kantarell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2995,
+      "substitutions": [
+        "traktkantarell"
+      ]
+    },
+    {
+      "ingredientKey": "erter",
+      "displayName": "Grønne erter (ferske eller frosne)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0426,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mais",
+      "displayName": "Maiskorn (uten lake)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.03413793,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ruccola",
+      "displayName": "Ruccola",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.352,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "wokgronnsaker",
+      "displayName": "Wokgrønnsaker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0638,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rotgronnsaksblanding",
+      "displayName": "Rotgrønnsaksblanding",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.054,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ovnsbakte-gronnsaker",
+      "displayName": "Ovnsbakte grønnsaker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0958,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "salatblanding",
+      "displayName": "Salatblanding",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.39066667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "crispisalat",
+      "displayName": "Crispisalat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19933333,
+      "substitutions": [
+        "bladsalat"
+      ]
+    },
+    {
+      "ingredientKey": "beteblanding",
+      "displayName": "Beteblanding",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "artisjokk",
+      "displayName": "Artisjokk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0916,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "aspargesbonner",
+      "displayName": "Aspargesbønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.226,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "cherrytomat",
+      "displayName": "Cherrytomat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.082,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fennikel",
+      "displayName": "Fennikel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10617647,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gresskar",
+      "displayName": "Matgresskar (inkl. butternut og hokkaido)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0328,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gronnkal",
+      "displayName": "Grønnkål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1995,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "jalapeno",
+      "displayName": "Fersk jalapeño",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.52,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "jordskokk",
+      "displayName": "Jordskokk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1296,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pak-choi",
+      "displayName": "Pak choi",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1392,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rabarbra",
+      "displayName": "Rabarbra",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0504,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sjalottlok",
+      "displayName": "Sjalottløk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09571429,
+      "substitutions": [
+        "gul-lok",
+        "rod-lok"
+      ]
+    },
+    {
+      "ingredientKey": "stangselleri",
+      "displayName": "Stangselleri",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12714286,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sukkererter",
+      "displayName": "Sukkererter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.266,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "knutekal",
+      "displayName": "Knutekål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13833333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mangold",
+      "displayName": "Mangold",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.23,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "nepe",
+      "displayName": "Nepe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10825,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pepperrot",
+      "displayName": "Pepperrot",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "persillerot",
+      "displayName": "Persillerot",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1695,
+      "substitutions": [
+        "pastinakk"
+      ]
+    },
+    {
+      "ingredientKey": "alfalfaspirer",
+      "displayName": "Alfalfaspirer",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.318,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bladsalat",
+      "displayName": "Bladsalat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.36181818,
+      "substitutions": [
+        "crispisalat"
+      ]
+    },
+    {
+      "ingredientKey": "radicchio",
+      "displayName": "Radicchio",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1996,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "portobellosopp",
+      "displayName": "Portobellosopp",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.26392857,
+      "substitutions": [
+        "sjampinjong"
+      ]
+    },
+    {
+      "ingredientKey": "shiitake",
+      "displayName": "Shiitake",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3495,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "osterssopp",
+      "displayName": "Østerssopp",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2325,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "steinsopp",
+      "displayName": "Steinsopp",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.495,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "traktkantarell",
+      "displayName": "Traktkantarell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3,
+      "substitutions": [
+        "kantarell"
+      ]
+    },
+    {
+      "ingredientKey": "chili",
+      "displayName": "Fersk chili (rød eller grønn)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.41,
+      "substitutions": []
+    }
   ],
-
   "Frukt og bær": [
-    {"ingredientKey": "eple", "displayName": "Eple"},
-    {"ingredientKey": "paere", "displayName": "Pære"},
-    {"ingredientKey": "banan", "displayName": "Banan"},
-    {"ingredientKey": "appelsin", "displayName": "Appelsin"},
-    {"ingredientKey": "sitron", "displayName": "Sitron"},
-    {"ingredientKey": "lime", "displayName": "Lime"},
-    {"ingredientKey": "avokado", "displayName": "Avokado"},
-    {"ingredientKey": "mango", "displayName": "Mango"},
-    {"ingredientKey": "ananas", "displayName": "Ananas"},
-    {"ingredientKey": "jordbaer", "displayName": "Jordbær"},
-    {"ingredientKey": "bringebaer", "displayName": "Bringebær"},
-    {"ingredientKey": "blabaer", "displayName": "Blåbær"},
-    {"ingredientKey": "druer", "displayName": "Druer"},
-    {"ingredientKey": "kiwi", "displayName": "Kiwi"},
-    {"ingredientKey": "klementin", "displayName": "Klementin"},
-    {"ingredientKey": "kaki", "displayName": "Kaki"},
-    {"ingredientKey": "plomme", "displayName": "Plomme"},
-    {"ingredientKey": "tyttebaer", "displayName": "Tyttebær"},
-    {"ingredientKey": "dadler", "displayName": "Dadler"},
-    {"ingredientKey": "svisker", "displayName": "Svisker"}
+    {
+      "ingredientKey": "eple",
+      "displayName": "Eple",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 9.42,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "paere",
+      "displayName": "Pære",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0339,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "banan",
+      "displayName": "Banan",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0289,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "appelsin",
+      "displayName": "Appelsin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0399,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sitron",
+      "displayName": "Sitron",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08105,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lime",
+      "displayName": "Lime",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 7.58,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "avokado",
+      "displayName": "Avokado",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 14.98,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mango",
+      "displayName": "Mango",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 36.9,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ananas",
+      "displayName": "Ananas",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0349,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "jordbaer",
+      "displayName": "Jordbær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0636,
+      "substitutions": [
+        "bringebaer"
+      ]
+    },
+    {
+      "ingredientKey": "bringebaer",
+      "displayName": "Bringebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3368,
+      "substitutions": [
+        "jordbaer"
+      ]
+    },
+    {
+      "ingredientKey": "blabaer",
+      "displayName": "Blåbær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0948,
+      "substitutions": [
+        "bjornebaer"
+      ]
+    },
+    {
+      "ingredientKey": "druer",
+      "displayName": "Druer",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0898,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kiwi",
+      "displayName": "Kiwi",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.138,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "klementin",
+      "displayName": "Klementin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0289,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kaki",
+      "displayName": "Kaki",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.046875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "plomme",
+      "displayName": "Plomme",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0886,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tyttebaer",
+      "displayName": "Tyttebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.27225,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "dadler",
+      "displayName": "Dadler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2025,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "svisker",
+      "displayName": "Svisker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0876652,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eplemos",
+      "displayName": "Eplemos",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09388889,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ananas-hermetisk",
+      "displayName": "Hermetisk ananas",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07319224,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "aprikos",
+      "displayName": "Aprikos",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0922,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bjornebaer",
+      "displayName": "Bjørnebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3984,
+      "substitutions": [
+        "blabaer"
+      ]
+    },
+    {
+      "ingredientKey": "fersken",
+      "displayName": "Fersken",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0832,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "granateple",
+      "displayName": "Granateple",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sukkermelon",
+      "displayName": "Sukkermelon (honningmelon, Galia og cantaloupe)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05684932,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "nektarin",
+      "displayName": "Nektarin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0499,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pasjonsfrukt",
+      "displayName": "Pasjonsfrukt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1845,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "solbaer",
+      "displayName": "Solbær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19933333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vannmelon",
+      "displayName": "Vannmelon",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0305,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiken",
+      "displayName": "Fiken",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3575,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "grapefrukt",
+      "displayName": "Grapefrukt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0664,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kirsebaer",
+      "displayName": "Kirsebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13266667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokosnott",
+      "displayName": "Kokosnøtt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.06942857,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "moreller",
+      "displayName": "Moreller",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1298,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "multer",
+      "displayName": "Multer",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.56315789,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "papaya",
+      "displayName": "Papaya",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13316667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rips",
+      "displayName": "Rips",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.4456,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "stikkelsbaer",
+      "displayName": "Stikkelsbær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tranebaer",
+      "displayName": "Tranebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.175,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "torkede-aprikoser",
+      "displayName": "Tørkede aprikoser",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0908,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "torkede-fiken",
+      "displayName": "Tørkede fiken",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.37866667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "torkede-tranebaer",
+      "displayName": "Tørkede tranebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20346154,
+      "substitutions": []
+    }
   ],
-
   "Kjøtt og fjærkre": [
-    {"ingredientKey": "kyllingfilet", "displayName": "Kyllingfilet"},
-    {"ingredientKey": "kyllinglar", "displayName": "Kyllinglår"},
-    {"ingredientKey": "kyllingvinger", "displayName": "Kyllingvinger"},
-    {"ingredientKey": "hel-kylling", "displayName": "Hel kylling"},
-    {"ingredientKey": "kjottdeig-storfe", "displayName": "Kjøttdeig av storfe"},
-    {"ingredientKey": "kjottdeig-svin", "displayName": "Kjøttdeig av svin"},
-    {"ingredientKey": "kjottdeig-kylling", "displayName": "Kjøttdeig av kylling"},
-    {"ingredientKey": "biff-storfe", "displayName": "Biff av storfe"},
-    {"ingredientKey": "storfegrytekjott", "displayName": "Grytekjøtt av storfe"},
-    {"ingredientKey": "svinefilet", "displayName": "Svinefilet"},
-    {"ingredientKey": "svinekotelett", "displayName": "Svinekotelett"},
-    {"ingredientKey": "bacon", "displayName": "Bacon"},
-    {"ingredientKey": "skinke", "displayName": "Skinke"},
-    {"ingredientKey": "kjottboller", "displayName": "Kjøttboller"},
-    {"ingredientKey": "kjottkaker", "displayName": "Kjøttkaker"},
-    {"ingredientKey": "medisterkaker", "displayName": "Medisterkaker"},
-    {"ingredientKey": "karbonader", "displayName": "Karbonader"},
-    {"ingredientKey": "kalkun", "displayName": "Kalkun"},
-    {"ingredientKey": "ribbe", "displayName": "Ribbe"},
-    {"ingredientKey": "pinnekjott", "displayName": "Pinnekjøtt"},
-    {"ingredientKey": "farikalkjott", "displayName": "Fårikålkjøtt"},
-    {"ingredientKey": "lammekoteletter", "displayName": "Lammekoteletter"},
-    {"ingredientKey": "lammelar", "displayName": "Lammelår"},
-    {"ingredientKey": "kjottpolse", "displayName": "Kjøttpølse"},
-    {"ingredientKey": "julepolse", "displayName": "Julepølse"},
-    {"ingredientKey": "reinskav", "displayName": "Reinskav"},
-    {"ingredientKey": "pulled-pork", "displayName": "Pulled pork"},
-    {"ingredientKey": "lammestek", "displayName": "Lammestek"},
-    {"ingredientKey": "lammestrimler", "displayName": "Lammestrimler"},
-    {"ingredientKey": "kyllingnuggets", "displayName": "Kyllingnuggets"},
-    {"ingredientKey": "pepperoni", "displayName": "Pepperoni"},
-    {"ingredientKey": "burger", "displayName": "Burger"},
-    {"ingredientKey": "kyllingburger", "displayName": "Kyllingburger"},
-    {"ingredientKey": "vossakorv", "displayName": "Vossakorv"},
-    {"ingredientKey": "wienerpolse", "displayName": "Wienerpølse"},
-    {"ingredientKey": "grillpolse", "displayName": "Grillpølse"},
-    {"ingredientKey": "falukorv", "displayName": "Falukorv"},
-    {"ingredientKey": "salami", "displayName": "Salami"},
-    {"ingredientKey": "spekepolse", "displayName": "Spekepølse"},
-    {"ingredientKey": "spareribs", "displayName": "Spareribs"},
-    {"ingredientKey": "reinsdyrstek", "displayName": "Reinsdyrstek"},
-    {"ingredientKey": "lovstek", "displayName": "Løvstek"},
-    {"ingredientKey": "stekt-ribbe", "displayName": "Stekt ribbe"},
-    {"ingredientKey": "roastbiff", "displayName": "Roastbiff"},
-    {"ingredientKey": "sylte", "displayName": "Sylte"},
-    {"ingredientKey": "ribberull", "displayName": "Ribberull"},
-    {"ingredientKey": "leverpostei", "displayName": "Leverpostei"}
+    {
+      "ingredientKey": "kyllingfilet",
+      "displayName": "Rå kyllingbrystfilet uten bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.22725,
+      "substitutions": [
+        "kalkunbrystfilet",
+        "kyllinglarfilet"
+      ]
+    },
+    {
+      "ingredientKey": "kyllinglar",
+      "displayName": "Hele kyllinglår med bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.155,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingvinger",
+      "displayName": "Kyllingvinger",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hel-kylling",
+      "displayName": "Hel kylling",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15194444,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottdeig-storfe",
+      "displayName": "Kjøttdeig av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.162,
+      "substitutions": [
+        "karbonadedeig",
+        "kjottdeig-storfe-svin"
+      ]
+    },
+    {
+      "ingredientKey": "kjottdeig-svin",
+      "displayName": "Kjøttdeig av svin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1295,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottdeig-kylling",
+      "displayName": "Kjøttdeig av kylling",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11071,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "storfegrytekjott",
+      "displayName": "Grytekjøtt av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2799,
+      "substitutions": [
+        "storfe-hoyrygg"
+      ]
+    },
+    {
+      "ingredientKey": "svinekotelett",
+      "displayName": "Svinekotelett",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1125,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bacon",
+      "displayName": "Bacon",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.5112,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottboller",
+      "displayName": "Kjøttboller",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0869,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottkaker",
+      "displayName": "Tilberedte kjøttkaker som enkeltvare",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.142375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "medisterkaker",
+      "displayName": "Medisterkaker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "karbonader",
+      "displayName": "Tilberedte karbonader som enkeltvare",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15486111,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ribbe",
+      "displayName": "Ribbe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.17663333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pinnekjott",
+      "displayName": "Pinnekjøtt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.279,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "farikalkjott",
+      "displayName": "Fårikålkjøtt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.139,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lammekoteletter",
+      "displayName": "Lammekoteletter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3189,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lammelar",
+      "displayName": "Helt lammelår med bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19966667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottpolse",
+      "displayName": "Kjøttpølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13389,
+      "substitutions": [
+        "falukorv",
+        "grillpolse"
+      ]
+    },
+    {
+      "ingredientKey": "julepolse",
+      "displayName": "Julepølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12125,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reinskav",
+      "displayName": "Reinskav",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.44833333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pulled-pork",
+      "displayName": "Pulled pork",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.225,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lammestek",
+      "displayName": "Utbeinet lammestek",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3306,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lammestrimler",
+      "displayName": "Lammestrimler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.33,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingnuggets",
+      "displayName": "Kyllingnuggets",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19816667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pepperoni",
+      "displayName": "Pepperoni",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.45,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "burger",
+      "displayName": "Hamburger av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2559375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingburger",
+      "displayName": "Kyllingburger",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20826087,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vossakorv",
+      "displayName": "Vossakorv",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12257143,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "wienerpolse",
+      "displayName": "Wienerpølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16711538,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "grillpolse",
+      "displayName": "Grillpølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10916667,
+      "substitutions": [
+        "falukorv",
+        "kjottpolse"
+      ]
+    },
+    {
+      "ingredientKey": "falukorv",
+      "displayName": "Falukorv",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15475,
+      "substitutions": [
+        "grillpolse",
+        "kjottpolse"
+      ]
+    },
+    {
+      "ingredientKey": "salami",
+      "displayName": "Salami",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.35588235,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spekepolse",
+      "displayName": "Spekepølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.5095,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spareribs",
+      "displayName": "Spareribs",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.189875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reinsdyrstek",
+      "displayName": "Reinsdyrstek",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.39588889,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lovstek",
+      "displayName": "Løvstek",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.22233333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "stekt-ribbe",
+      "displayName": "Stekt ribbe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24998214,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "roastbiff",
+      "displayName": "Roastbiff",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.465,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sylte",
+      "displayName": "Sylte",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.365,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ribberull",
+      "displayName": "Ribberull",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.349,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "leverpostei",
+      "displayName": "Leverpostei",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "chorizo",
+      "displayName": "Chorizo",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.425,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokt-skinke",
+      "displayName": "Kokt skinke",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.339,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "medisterpolse",
+      "displayName": "Medisterpølse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.23475,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "salsiccia",
+      "displayName": "Salsiccia",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24966667,
+      "substitutions": [
+        "bratwurst"
+      ]
+    },
+    {
+      "ingredientKey": "kalkunbrystfilet",
+      "displayName": "Kalkunbrystfilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.43357143,
+      "substitutions": [
+        "kyllingfilet",
+        "kyllinglarfilet"
+      ]
+    },
+    {
+      "ingredientKey": "kyllingklubbe",
+      "displayName": "Kyllingklubbe med bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.29263158,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingoverlar",
+      "displayName": "Kyllingoverlår med bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.155,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottdeig-lam",
+      "displayName": "Kjøttdeig av lam",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.22225,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "entrecote",
+      "displayName": "Entrecôte",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.35521739,
+      "substitutions": [
+        "storfe-indrefilet",
+        "storfe-ytrefilet"
+      ]
+    },
+    {
+      "ingredientKey": "storfe-hoyrygg",
+      "displayName": "Høyrygg av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.26707143,
+      "substitutions": [
+        "storfegrytekjott"
+      ]
+    },
+    {
+      "ingredientKey": "storfe-indrefilet",
+      "displayName": "Indrefilet av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.71466667,
+      "substitutions": [
+        "entrecote",
+        "storfe-ytrefilet"
+      ]
+    },
+    {
+      "ingredientKey": "karbonadedeig",
+      "displayName": "Karbonadedeig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.23975,
+      "substitutions": [
+        "kjottdeig-storfe",
+        "kjottdeig-storfe-svin"
+      ]
+    },
+    {
+      "ingredientKey": "storfe-ytrefilet",
+      "displayName": "Ytrefilet av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.58142857,
+      "substitutions": [
+        "entrecote",
+        "storfe-indrefilet"
+      ]
+    },
+    {
+      "ingredientKey": "svin-indrefilet",
+      "displayName": "Indrefilet av svin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.171,
+      "substitutions": [
+        "svin-ytrefilet"
+      ]
+    },
+    {
+      "ingredientKey": "medisterdeig",
+      "displayName": "Medisterdeig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16725,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "nakkekoteletter",
+      "displayName": "Nakkekoteletter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1235,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spekeskinke",
+      "displayName": "Spekeskinke",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.64074074,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "svin-ytrefilet",
+      "displayName": "Ytrefilet av svin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24867,
+      "substitutions": [
+        "svin-indrefilet"
+      ]
+    },
+    {
+      "ingredientKey": "kyllinglarfilet",
+      "displayName": "Kyllinglårfilet uten bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.21983333,
+      "substitutions": [
+        "kalkunbrystfilet",
+        "kyllingfilet"
+      ]
+    },
+    {
+      "ingredientKey": "hel-kalkun",
+      "displayName": "Hel kalkun",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.14009259,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kalkunlar",
+      "displayName": "Kalkunlår med bein",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.312375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "storfe-biffstrimler",
+      "displayName": "Biffstrimler av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3545,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "storfe-minuttbiff",
+      "displayName": "Minuttbiff av storfe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.35,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hamburgerrygg",
+      "displayName": "Hamburgerrygg",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1836,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "juleskinke",
+      "displayName": "Juleskinke",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.22909091,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottdeig-storfe-svin",
+      "displayName": "Kjøttdeig av storfe og svin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0998,
+      "substitutions": [
+        "karbonadedeig",
+        "kjottdeig-storfe"
+      ]
+    },
+    {
+      "ingredientKey": "bratwurst",
+      "displayName": "Bratwurst",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2476,
+      "substitutions": [
+        "salsiccia"
+      ]
+    },
+    {
+      "ingredientKey": "kjottfarse",
+      "displayName": "Kjøttfarse (krydret farse)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1408,
+      "substitutions": []
+    }
   ],
-
   "Fisk og sjømat": [
-    {"ingredientKey": "laksefilet", "displayName": "Laksefilet"},
-    {"ingredientKey": "roykt-laks", "displayName": "Røkt laks"},
-    {"ingredientKey": "orretfilet", "displayName": "Ørretfilet"},
-    {"ingredientKey": "torskefilet", "displayName": "Torskefilet"},
-    {"ingredientKey": "seifilet", "displayName": "Seifilet"},
-    {"ingredientKey": "makrellfilet", "displayName": "Makrellfilet"},
-    {"ingredientKey": "reker", "displayName": "Reker"},
-    {"ingredientKey": "scampi", "displayName": "Scampi"},
-    {"ingredientKey": "tunfisk-hermetisk", "displayName": "Hermetisk tunfisk"},
-    {"ingredientKey": "blaskjell", "displayName": "Blåskjell"},
-    {"ingredientKey": "fiskekaker", "displayName": "Fiskekaker"},
-    {"ingredientKey": "fiskepinner", "displayName": "Fiskepinner"},
-    {"ingredientKey": "lutefisk", "displayName": "Lutefisk"},
-    {"ingredientKey": "hysefilet", "displayName": "Hysefilet"},
-    {"ingredientKey": "hel-laks", "displayName": "Hel laks"},
-    {"ingredientKey": "fiskeburger", "displayName": "Fiskeburger"},
-    {"ingredientKey": "sprobakt-torsk", "displayName": "Sprøbakt torsk"},
-    {"ingredientKey": "sprobakt-hyse", "displayName": "Sprøbakt hyse"},
-    {"ingredientKey": "surimi", "displayName": "Surimi"},
-    {"ingredientKey": "makrell-i-tomat", "displayName": "Makrell i tomat"},
-    {"ingredientKey": "roykt-orret", "displayName": "Røkt ørret"},
-    {"ingredientKey": "sursild", "displayName": "Sursild"},
-    {"ingredientKey": "kryddersild", "displayName": "Kryddersild"},
-    {"ingredientKey": "sild", "displayName": "Sild"},
-    {"ingredientKey": "kaviar-palegg", "displayName": "Kaviar til pålegg"}
+    {
+      "ingredientKey": "laksefilet",
+      "displayName": "Rå laksefilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3496,
+      "substitutions": [
+        "orretfilet"
+      ]
+    },
+    {
+      "ingredientKey": "roykt-laks",
+      "displayName": "Røkt laks",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.207,
+      "substitutions": [
+        "roykt-orret"
+      ]
+    },
+    {
+      "ingredientKey": "orretfilet",
+      "displayName": "Ørretfilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.38225,
+      "substitutions": [
+        "laksefilet"
+      ]
+    },
+    {
+      "ingredientKey": "torskefilet",
+      "displayName": "Torskefilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.42775,
+      "substitutions": [
+        "hysefilet",
+        "seifilet"
+      ]
+    },
+    {
+      "ingredientKey": "seifilet",
+      "displayName": "Seifilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25725,
+      "substitutions": [
+        "hysefilet",
+        "torskefilet"
+      ]
+    },
+    {
+      "ingredientKey": "makrellfilet",
+      "displayName": "Makrellfilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16225,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reker",
+      "displayName": "Kokte reker med skall",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.129,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "scampi",
+      "displayName": "Rå scampi (store reker)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.30653333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tunfisk-hermetisk",
+      "displayName": "Hermetisk tunfisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15769,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "blaskjell",
+      "displayName": "Blåskjell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1179,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskekaker",
+      "displayName": "Tilberedte fiskekaker som enkeltvare",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskepinner",
+      "displayName": "Fiskepinner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05756,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lutefisk",
+      "displayName": "Lutefisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.287,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hysefilet",
+      "displayName": "Hysefilet",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.376,
+      "substitutions": [
+        "seifilet",
+        "torskefilet"
+      ]
+    },
+    {
+      "ingredientKey": "hel-laks",
+      "displayName": "Hel laks",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskeburger",
+      "displayName": "Fiskeburger",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1978,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sprobakt-torsk",
+      "displayName": "Sprøbakt torsk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.30527778,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sprobakt-hyse",
+      "displayName": "Sprøbakt hyse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2590625,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "surimi",
+      "displayName": "Surimi",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0996,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "makrell-i-tomat",
+      "displayName": "Makrell i tomat",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20294,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "roykt-orret",
+      "displayName": "Røkt ørret",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.569,
+      "substitutions": [
+        "roykt-laks"
+      ]
+    },
+    {
+      "ingredientKey": "sursild",
+      "displayName": "Sursild",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.35521,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kryddersild",
+      "displayName": "Kryddersild",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20333333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sild",
+      "displayName": "Sild",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kaviar-palegg",
+      "displayName": "Kaviar til pålegg",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18108108,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ansjos-hermetisk",
+      "displayName": "Ansjos i boks",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.47273,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskeboller",
+      "displayName": "Fiskeboller",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskepudding",
+      "displayName": "Fiskepudding",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1475,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gravlaks",
+      "displayName": "Gravlaks",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.485,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "klippfisk",
+      "displayName": "Klippfisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.5198,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lettsaltet-torsk",
+      "displayName": "Lettsaltet torsk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.44625,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "breiflabb",
+      "displayName": "Breiflabb",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.38566667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tunfisk-fersk",
+      "displayName": "Fersk tunfisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.45,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kveite",
+      "displayName": "Kveite",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.7998,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "steinbit",
+      "displayName": "Steinbit",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.49975,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kamskjell",
+      "displayName": "Kamskjell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.62475,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reker-i-lake",
+      "displayName": "Reker i lake",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3975,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reker-ra",
+      "displayName": "Rå reker (ikke scampi)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "reker-kokte-pillede",
+      "displayName": "Kokte pillede reker (uten lake)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3175,
+      "substitutions": []
+    }
   ],
-
   "Meieri og egg": [
-    {"ingredientKey": "egg", "displayName": "Egg"},
-    {"ingredientKey": "melk", "displayName": "Melk"},
-    {"ingredientKey": "kremflote", "displayName": "Kremfløte"},
-    {"ingredientKey": "matflote", "displayName": "Matfløte"},
-    {"ingredientKey": "romme", "displayName": "Rømme"},
-    {"ingredientKey": "creme-fraiche", "displayName": "Crème fraîche"},
-    {"ingredientKey": "yoghurt-naturell", "displayName": "Yoghurt naturell"},
-    {"ingredientKey": "smor", "displayName": "Smør"},
-    {"ingredientKey": "gulost", "displayName": "Gulost"},
-    {"ingredientKey": "parmesan", "displayName": "Parmesan"},
-    {"ingredientKey": "mozzarella", "displayName": "Mozzarella"},
-    {"ingredientKey": "fetaost", "displayName": "Fetaost"},
-    {"ingredientKey": "brie", "displayName": "Brie"},
-    {"ingredientKey": "margarin", "displayName": "Margarin"},
-    {"ingredientKey": "havredrikk", "displayName": "Havredrikk"},
-    {"ingredientKey": "brunost", "displayName": "Brunost"},
-    {"ingredientKey": "blaamuggost", "displayName": "Blåmuggost"},
-    {"ingredientKey": "vaniljeyoghurt", "displayName": "Vaniljeyoghurt"},
-    {"ingredientKey": "yoghurt", "displayName": "Yoghurt"},
-    {"ingredientKey": "sjokolademelk", "displayName": "Sjokolademelk"}
+    {
+      "ingredientKey": "egg",
+      "displayName": "Egg",
+      "canonicalUnit": "stk",
+      "estimatedPricePerUnit": 3.36,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "melk",
+      "displayName": "Vanlig kumelk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0219,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kremflote",
+      "displayName": "Kremfløte",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.093,
+      "substitutions": [
+        "matflote"
+      ]
+    },
+    {
+      "ingredientKey": "matflote",
+      "displayName": "Matfløte",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": [
+        "havreflote",
+        "kremflote"
+      ]
+    },
+    {
+      "ingredientKey": "romme",
+      "displayName": "Lettrømme",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": [
+        "creme-fraiche",
+        "seterromme"
+      ]
+    },
+    {
+      "ingredientKey": "creme-fraiche",
+      "displayName": "Crème fraîche",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10167,
+      "substitutions": [
+        "romme",
+        "seterromme"
+      ]
+    },
+    {
+      "ingredientKey": "yoghurt-naturell",
+      "displayName": "Vanlig yoghurt naturell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.043,
+      "substitutions": [
+        "gresk-yoghurt"
+      ]
+    },
+    {
+      "ingredientKey": "smor",
+      "displayName": "Saltet meierismør",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1228,
+      "substitutions": [
+        "margarin",
+        "smor-usaltet"
+      ]
+    },
+    {
+      "ingredientKey": "gulost",
+      "displayName": "Gulost (hel, skivet eller revet, inkl. Jarlsberg, vanlig pizzaost og osteblandinger)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1505,
+      "substitutions": [
+        "cheddar",
+        "mozzarella-fast"
+      ]
+    },
+    {
+      "ingredientKey": "parmesan",
+      "displayName": "Parmesan",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.6144,
+      "substitutions": [
+        "grana-padano"
+      ]
+    },
+    {
+      "ingredientKey": "fetaost",
+      "displayName": "Fetaost",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2495,
+      "substitutions": [
+        "salatost"
+      ]
+    },
+    {
+      "ingredientKey": "brie",
+      "displayName": "Brie",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.282,
+      "substitutions": [
+        "camembert"
+      ]
+    },
+    {
+      "ingredientKey": "margarin",
+      "displayName": "Margarin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": [
+        "smor",
+        "smor-usaltet"
+      ]
+    },
+    {
+      "ingredientKey": "havredrikk",
+      "displayName": "Havredrikk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0319,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "brunost",
+      "displayName": "Brunost",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1138,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "blaamuggost",
+      "displayName": "Blåmuggost",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.28933333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljeyoghurt",
+      "displayName": "Vaniljeyoghurt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.03752941,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sjokolademelk",
+      "displayName": "Sjokolademelk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0325,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "smor-usaltet",
+      "displayName": "Usaltet smør",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1636,
+      "substitutions": [
+        "margarin",
+        "smor"
+      ]
+    },
+    {
+      "ingredientKey": "eggehvite",
+      "displayName": "Eggehvite",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.113,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eggeplomme",
+      "displayName": "Eggeplomme",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18666667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gresk-yoghurt",
+      "displayName": "Gresk eller tyrkisk yoghurt naturell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0769,
+      "substitutions": [
+        "yoghurt-naturell"
+      ]
+    },
+    {
+      "ingredientKey": "kefir",
+      "displayName": "Kefir",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0314,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kesam",
+      "displayName": "Kesam naturell (inkl. mager)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05761905,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "seterromme",
+      "displayName": "Seterrømme",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09166667,
+      "substitutions": [
+        "creme-fraiche",
+        "romme"
+      ]
+    },
+    {
+      "ingredientKey": "sotet-kondensert-melk",
+      "displayName": "Søtet kondensert melk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13551637,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "burrata",
+      "displayName": "Burrata",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.5272,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "camembert",
+      "displayName": "Camembert",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.31666667,
+      "substitutions": [
+        "brie"
+      ]
+    },
+    {
+      "ingredientKey": "cheddar",
+      "displayName": "Cheddar",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2436,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "chevre",
+      "displayName": "Chèvre",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.42083333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "cottage-cheese",
+      "displayName": "Cottage cheese naturell (inkl. mager)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10225,
+      "substitutions": [
+        "ricotta"
+      ]
+    },
+    {
+      "ingredientKey": "halloumi",
+      "displayName": "Halloumi",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3036,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kremost-naturell",
+      "displayName": "Kremost naturell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1595,
+      "substitutions": [
+        "mascarpone"
+      ]
+    },
+    {
+      "ingredientKey": "mascarpone",
+      "displayName": "Mascarpone",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3396,
+      "substitutions": [
+        "kremost-naturell"
+      ]
+    },
+    {
+      "ingredientKey": "mozzarella-i-lake",
+      "displayName": "Mozzarella i lake",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16846154,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "paneer",
+      "displayName": "Paneer",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.28,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ricotta",
+      "displayName": "Ricotta",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1892,
+      "substitutions": [
+        "cottage-cheese"
+      ]
+    },
+    {
+      "ingredientKey": "havreflote",
+      "displayName": "Havrefløte",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.094,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mandeldrikk",
+      "displayName": "Mandeldrikk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0345,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "soyadrikk",
+      "displayName": "Soyadrikk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0305,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mozzarella-fast",
+      "displayName": "Fast mozzarella (hel eller revet)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1845,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "yoghurt-med-smak",
+      "displayName": "Yoghurt med frukt-/bærsmak (ikke vanilje)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04416667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "drikkeyoghurt",
+      "displayName": "Drikkeyoghurt",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.105,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "skyr",
+      "displayName": "Skyr",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.159375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "salatost",
+      "displayName": "Salatost (ikke feta)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.28952,
+      "substitutions": [
+        "fetaost"
+      ]
+    },
+    {
+      "ingredientKey": "grana-padano",
+      "displayName": "Grana Padano",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3495,
+      "substitutions": [
+        "parmesan"
+      ]
+    }
   ],
-
   "Ris, pasta, korn og mel": [
-    {"ingredientKey": "ris", "displayName": "Ris"},
-    {"ingredientKey": "pasta", "displayName": "Pasta"},
-    {"ingredientKey": "nudler", "displayName": "Nudler"},
-    {"ingredientKey": "couscous", "displayName": "Couscous"},
-    {"ingredientKey": "bulgur", "displayName": "Bulgur"},
-    {"ingredientKey": "quinoa", "displayName": "Quinoa"},
-    {"ingredientKey": "havregryn", "displayName": "Havregryn"},
-    {"ingredientKey": "hvetemel", "displayName": "Hvetemel"},
-    {"ingredientKey": "maisenna", "displayName": "Maisstivelse"}
+    {
+      "ingredientKey": "ris",
+      "displayName": "Vanlig tørr hvit ris (inkl. jasmin og basmati)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0224,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pasta",
+      "displayName": "Vanlig tørr hvetepasta uten fyll (ikke lasagneplater)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0358,
+      "substitutions": [
+        "fullkornspasta",
+        "glutenfri-pasta"
+      ]
+    },
+    {
+      "ingredientKey": "nudler",
+      "displayName": "Tørre hvetenudler uten egg",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "couscous",
+      "displayName": "Couscous",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.055,
+      "substitutions": [
+        "bulgur"
+      ]
+    },
+    {
+      "ingredientKey": "bulgur",
+      "displayName": "Bulgur",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0629,
+      "substitutions": [
+        "couscous"
+      ]
+    },
+    {
+      "ingredientKey": "quinoa",
+      "displayName": "Quinoa",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.137,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "havregryn",
+      "displayName": "Havregryn",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.02264,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvetemel",
+      "displayName": "Siktet hvetemel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.00995,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "maisenna",
+      "displayName": "Maisstivelse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10125,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bokhvete",
+      "displayName": "Bokhvete",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1446,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "byggryn",
+      "displayName": "Byggryn",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0348,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "havremel",
+      "displayName": "Havremel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0339,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hirse",
+      "displayName": "Hirse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25633333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kikertmel",
+      "displayName": "Kikertmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0956,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokosmel",
+      "displayName": "Kokosmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "maismel",
+      "displayName": "Maismel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.065,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "perlebygg",
+      "displayName": "Perlebygg",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0598,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rismel",
+      "displayName": "Rismel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.111,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rugmel-sammalt",
+      "displayName": "Sammalt rugmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0169,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "semulegryn",
+      "displayName": "Semulegryn",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0305,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eggnudler",
+      "displayName": "Eggnudler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0656,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pasta-fersk",
+      "displayName": "Fersk pasta uten fyll",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.114,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fullkornspasta",
+      "displayName": "Tørr fullkornspasta uten fyll",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0568,
+      "substitutions": [
+        "pasta"
+      ]
+    },
+    {
+      "ingredientKey": "fullkornsris",
+      "displayName": "Fullkornsris",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "glassnudler",
+      "displayName": "Glassnudler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.398,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "glutenfri-pasta",
+      "displayName": "Tørr glutenfri pasta uten fyll",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0758,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "grotris",
+      "displayName": "Grøtris",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05863,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "risnudler",
+      "displayName": "Risnudler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19166667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "risottoris",
+      "displayName": "Risottoris",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.063,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sushiris",
+      "displayName": "Sushiris",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.113,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fylt-pasta-ost",
+      "displayName": "Fylt pasta med ost (ravioli, tortellini, tortelloni)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2752,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fylt-pasta-kjott",
+      "displayName": "Fylt pasta med kjøtt (ravioli, tortellini, tortelloni)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2792,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lasagneplater",
+      "displayName": "Tørre lasagneplater",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0936,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "instantnudler",
+      "displayName": "Instantnudler med krydder",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.14933333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fylt-pasta-sopp",
+      "displayName": "Fylt pasta med sopp",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2792,
+      "substitutions": []
+    }
   ],
-
   "Belgfrukter": [
-    {"ingredientKey": "kikerter", "displayName": "Kikerter"},
-    {"ingredientKey": "kidneybonner", "displayName": "Kidneybønner"},
-    {"ingredientKey": "svarte-bonner", "displayName": "Svarte bønner"},
-    {"ingredientKey": "rode-linser", "displayName": "Røde linser"}
+    {
+      "ingredientKey": "kikerter",
+      "displayName": "Kokte kikerter (avrent)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07304,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kidneybonner",
+      "displayName": "Kokte kidneybønner (avrent)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0344,
+      "substitutions": [
+        "hvite-bonner-hermetisk",
+        "svarte-bonner"
+      ]
+    },
+    {
+      "ingredientKey": "svarte-bonner",
+      "displayName": "Kokte svarte bønner (avrent)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.06913,
+      "substitutions": [
+        "hvite-bonner-hermetisk",
+        "kidneybonner"
+      ]
+    },
+    {
+      "ingredientKey": "rode-linser",
+      "displayName": "Tørre røde linser",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04989,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "edamame",
+      "displayName": "Edamame",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1035,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gronne-linser-hermetisk",
+      "displayName": "Hermetiske grønne linser",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07348,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rode-linser-hermetisk",
+      "displayName": "Hermetiske røde linser",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0713,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvite-bonner-hermetisk",
+      "displayName": "Hermetiske store hvite bønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08043,
+      "substitutions": [
+        "kidneybonner",
+        "svarte-bonner"
+      ]
+    },
+    {
+      "ingredientKey": "tomatbonner",
+      "displayName": "Tomatbønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04976,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "erter-torre",
+      "displayName": "Tørre erter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0318,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gronne-linser-torre",
+      "displayName": "Tørre grønne linser",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.078,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvite-bonner-torre",
+      "displayName": "Tørre hvite bønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.078,
+      "substitutions": [
+        "kidneybonner-torre",
+        "svarte-bonner-torre"
+      ]
+    },
+    {
+      "ingredientKey": "kidneybonner-torre",
+      "displayName": "Tørre kidneybønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.078,
+      "substitutions": [
+        "hvite-bonner-torre",
+        "svarte-bonner-torre"
+      ]
+    },
+    {
+      "ingredientKey": "kikerter-torre",
+      "displayName": "Tørre kikerter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0638,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "svarte-bonner-torre",
+      "displayName": "Tørre svarte bønner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.078,
+      "substitutions": [
+        "hvite-bonner-torre",
+        "kidneybonner-torre"
+      ]
+    }
   ],
-
   "Hermetikk og buljong": [
-    {"ingredientKey": "tomat-hermetisk", "displayName": "Hermetiske tomater"},
-    {"ingredientKey": "tomatpure", "displayName": "Tomatpuré"},
-    {"ingredientKey": "kokosmelk", "displayName": "Kokosmelk"},
-    {"ingredientKey": "gronnsaksbuljong", "displayName": "Grønnsaksbuljong"},
-    {"ingredientKey": "kyllingbuljong", "displayName": "Kyllingbuljong"},
-    {"ingredientKey": "passata", "displayName": "Passata"}
+    {
+      "ingredientKey": "tomat-hermetisk",
+      "displayName": "Hermetiske tomater (hakkede, knuste eller hele)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.02475,
+      "substitutions": [
+        "passata"
+      ]
+    },
+    {
+      "ingredientKey": "tomatpure",
+      "displayName": "Tomatpuré",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19154,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokosmelk",
+      "displayName": "Kokosmelk",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.06725,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gronnsaksbuljong",
+      "displayName": "Konsentrert grønnsaksbuljong (terning/pulver)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2425,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingbuljong",
+      "displayName": "Konsentrert kyllingbuljong (terning/pulver)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "passata",
+      "displayName": "Passata",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05103,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bambusskudd-hermetisk",
+      "displayName": "Bambusskudd hermetisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10141,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "artisjokkhjerter-hermetisk",
+      "displayName": "Hermetiske artisjokkhjerter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2825,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kapers",
+      "displayName": "Kapers",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.58615,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "minimais-hermetisk",
+      "displayName": "Minimais hermetisk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1395,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "nori",
+      "displayName": "Nori",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 4.31818182,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "soltorkede-tomater-i-olje",
+      "displayName": "Soltørkede tomater i olje",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.14944,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "soltorkede-tomater-torre",
+      "displayName": "Soltørkede tomater tørre",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.4,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sprostekt-lok",
+      "displayName": "Sprøstekt løk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.099,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "syltede-rodbeter",
+      "displayName": "Syltede rødbeter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09558824,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "syltet-ingefaer",
+      "displayName": "Syltet ingefær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.57182,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottbuljong",
+      "displayName": "Konsentrert kjøttbuljong (terning/pulver)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.216,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskebuljong",
+      "displayName": "Konsentrert fiskebuljong (terning/pulver)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2475,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gronnsakskraft",
+      "displayName": "Grønnsakskraft (ferdig utblandet)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.1,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kyllingkraft",
+      "displayName": "Kyllingkraft (ferdig utblandet)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.1158,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kjottkraft",
+      "displayName": "Kjøttkraft (ferdig utblandet)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.1108,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskekraft",
+      "displayName": "Fiskekraft (ferdig utblandet)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.12,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "jalapeno-syltet",
+      "displayName": "Syltet jalapeño",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11732,
+      "substitutions": []
+    }
   ],
-
   "Matoljer": [
-    {"ingredientKey": "olivenolje", "displayName": "Olivenolje"},
-    {"ingredientKey": "rapsolje", "displayName": "Rapsolje"}
+    {
+      "ingredientKey": "olivenolje",
+      "displayName": "Olivenolje",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0899,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "noytral-matolje",
+      "displayName": "Nøytral matolje (inkl. nøytral rapsolje og solsikkeolje)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0305,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ghee",
+      "displayName": "Ghee",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokosolje",
+      "displayName": "Kokosolje",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.38591,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sesamolje",
+      "displayName": "Sesamolje",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.4876,
+      "substitutions": []
+    }
   ],
-
   "Sauser og smakstilsetninger": [
-    {"ingredientKey": "soyasaus", "displayName": "Soyasaus"},
-    {"ingredientKey": "fiskesaus", "displayName": "Fiskesaus"},
-    {"ingredientKey": "osterssaus", "displayName": "Østerssaus"},
-    {"ingredientKey": "sennep", "displayName": "Sennep"},
-    {"ingredientKey": "pizzasaus", "displayName": "Pizzasaus"},
-    {"ingredientKey": "pastasaus", "displayName": "Pastasaus"},
-    {"ingredientKey": "majones", "displayName": "Majones"},
-    {"ingredientKey": "tacokrydder", "displayName": "Tacokrydder"},
-    {"ingredientKey": "rod-karripasta", "displayName": "Rød karripasta"},
-    {"ingredientKey": "oliven", "displayName": "Oliven"},
-    {"ingredientKey": "mango-chutney", "displayName": "Mango chutney"},
-    {"ingredientKey": "pesto", "displayName": "Pesto"},
-    {"ingredientKey": "bearnaisesaus", "displayName": "Béarnaisesaus"},
-    {"ingredientKey": "peppersaus", "displayName": "Peppersaus"},
-    {"ingredientKey": "guacamole", "displayName": "Guacamole"},
-    {"ingredientKey": "sweet-chilisaus", "displayName": "Sweet chilisaus"},
-    {"ingredientKey": "sylteagurk", "displayName": "Sylteagurk"},
-    {"ingredientKey": "rorte-tyttebaer", "displayName": "Rørte tyttebær"},
-    {"ingredientKey": "tyttebaersyltetoy", "displayName": "Tyttebærsyltetøy"},
-    {"ingredientKey": "jordbaersyltetoy", "displayName": "Jordbærsyltetøy"},
-    {"ingredientKey": "bringebaersyltetoy", "displayName": "Bringebærsyltetøy"}
+    {
+      "ingredientKey": "soyasaus",
+      "displayName": "Vanlig soyasaus (unntatt søt ketjap manis)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.376,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fiskesaus",
+      "displayName": "Fiskesaus",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.332,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "osterssaus",
+      "displayName": "Østerssaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08803922,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sennep",
+      "displayName": "Vanlig sennep (mild, sterk eller grov, unntatt Dijon)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04714,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pizzasaus",
+      "displayName": "Pizzasaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pastasaus",
+      "displayName": "Pastasaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0458,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "majones",
+      "displayName": "Majones",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.14647,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tacokrydder",
+      "displayName": "Tacokrydder",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.79714,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rod-karripasta",
+      "displayName": "Rød karripasta",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.30727273,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "oliven",
+      "displayName": "Oliven",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.17,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mango-chutney",
+      "displayName": "Mango chutney",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11371429,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pesto",
+      "displayName": "Grønn pesto",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.41815,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bearnaisesaus",
+      "displayName": "Béarnaisesaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.162,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "peppersaus",
+      "displayName": "Peppersaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.186,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "guacamole",
+      "displayName": "Guacamole",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.312,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sweet-chilisaus",
+      "displayName": "Sweet chilisaus",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.089,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sylteagurk",
+      "displayName": "Sylteagurk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0925,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rorte-tyttebaer",
+      "displayName": "Rørte tyttebær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20107143,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tyttebaersyltetoy",
+      "displayName": "Tyttebærsyltetøy",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.157,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "jordbaersyltetoy",
+      "displayName": "Jordbærsyltetøy",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07725,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bringebaersyltetoy",
+      "displayName": "Bringebærsyltetøy",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "balsamicoeddik",
+      "displayName": "Balsamicoeddik",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.316,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eddik-7-prosent",
+      "displayName": "Eddik 7 prosent",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.04417,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eplecidereddik",
+      "displayName": "Eplecidereddik",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.1048,
+      "substitutions": [
+        "rodvinseddik"
+      ]
+    },
+    {
+      "ingredientKey": "rodvinseddik",
+      "displayName": "Rødvinseddik",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.1592,
+      "substitutions": [
+        "eplecidereddik"
+      ]
+    },
+    {
+      "ingredientKey": "aioli",
+      "displayName": "Aioli",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.114,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "barbecuesaus",
+      "displayName": "Barbecuesaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13705882,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hoisinsaus",
+      "displayName": "Hoisinsaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.27242424,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hummus",
+      "displayName": "Hummus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.17018182,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ketchup",
+      "displayName": "Ketchup",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0449,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "misopasta",
+      "displayName": "Misopasta",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.29966667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pesto-rod",
+      "displayName": "Rød pesto",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13315789,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tahini",
+      "displayName": "Tahini",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18793103,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "teriyakisaus",
+      "displayName": "Teriyakisaus",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16583333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tomatsalsa",
+      "displayName": "Tomatbasert salsa (inkl. vanlig tacosaus)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.02565,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tzatziki",
+      "displayName": "Tzatziki",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24388889,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "worcestershiresaus",
+      "displayName": "Worcestershiresaus",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.31933333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "dijon-sennep",
+      "displayName": "Dijon-sennep",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.06973684,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "riseddik",
+      "displayName": "Riseddik",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.25933333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sriracha",
+      "displayName": "Sriracha chilisaus",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.14186047,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ketjap-manis",
+      "displayName": "Ketjap manis (søt indonesisk soyasaus)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.24740741,
+      "substitutions": []
+    }
   ],
-
   "Søtning og baking": [
-    {"ingredientKey": "honning", "displayName": "Honning"},
-    {"ingredientKey": "sukker", "displayName": "Sukker"},
-    {"ingredientKey": "bakepulver", "displayName": "Bakepulver"},
-    {"ingredientKey": "torrgjaer", "displayName": "Tørrgjær"},
-    {"ingredientKey": "vaniljesukker", "displayName": "Vaniljesukker"},
-    {"ingredientKey": "vaniljestang", "displayName": "Vaniljestang"},
-    {"ingredientKey": "malt-kanel", "displayName": "Malt kanel"},
-    {"ingredientKey": "kokosmasse", "displayName": "Kokosmasse"},
-    {"ingredientKey": "mandler", "displayName": "Mandler"},
-    {"ingredientKey": "kokesjokolade", "displayName": "Kokesjokolade"},
-    {"ingredientKey": "melis", "displayName": "Melis"},
-    {"ingredientKey": "mork-sjokolade", "displayName": "Mørk sjokolade"},
-    {"ingredientKey": "fersk-gjaer", "displayName": "Fersk gjær"},
-    {"ingredientKey": "natron", "displayName": "Natron"},
-    {"ingredientKey": "hornsalt", "displayName": "Hornsalt"},
-    {"ingredientKey": "kakaopulver", "displayName": "Kakaopulver"},
-    {"ingredientKey": "potetmel", "displayName": "Potetmel"},
-    {"ingredientKey": "brunt-sukker", "displayName": "Brunt sukker"},
-    {"ingredientKey": "lys-sirup", "displayName": "Lys sirup"},
-    {"ingredientKey": "mork-sirup", "displayName": "Mørk sirup"},
-    {"ingredientKey": "vaniljeekstrakt", "displayName": "Vaniljeekstrakt"},
-    {"ingredientKey": "gelatinplater", "displayName": "Gelatinplater"},
-    {"ingredientKey": "marsipan", "displayName": "Marsipan"},
-    {"ingredientKey": "rosiner", "displayName": "Rosiner"},
-    {"ingredientKey": "hvit-sjokolade", "displayName": "Hvit sjokolade"},
-    {"ingredientKey": "mandelmel", "displayName": "Mandelmel"},
-    {"ingredientKey": "rugmel", "displayName": "Rugmel"},
-    {"ingredientKey": "sammalt-hvete", "displayName": "Sammalt hvetemel"},
-    {"ingredientKey": "speltmel", "displayName": "Speltmel"},
-    {"ingredientKey": "sesamfro", "displayName": "Sesamfrø"},
-    {"ingredientKey": "solsikkefro", "displayName": "Solsikkefrø"},
-    {"ingredientKey": "linfro", "displayName": "Linfrø"},
-    {"ingredientKey": "valnotter", "displayName": "Valnøtter"},
-    {"ingredientKey": "hasselnotter", "displayName": "Hasselnøtter"}
+    {
+      "ingredientKey": "honning",
+      "displayName": "Honning",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.264,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sukker",
+      "displayName": "Sukker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0335,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bakepulver",
+      "displayName": "Bakepulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "torrgjaer",
+      "displayName": "Tørrgjær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.22308,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljesukker",
+      "displayName": "Vaniljesukker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.21429,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljestang",
+      "displayName": "Vaniljestang",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 9.175,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "malt-kanel",
+      "displayName": "Malt kanel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3209,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kokosmasse",
+      "displayName": "Kokosmasse",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.122,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mandler",
+      "displayName": "Mandler",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1596,
+      "substitutions": [
+        "cashewnotter"
+      ]
+    },
+    {
+      "ingredientKey": "kokesjokolade",
+      "displayName": "Kokesjokolade",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.349,
+      "substitutions": [
+        "mork-sjokolade"
+      ]
+    },
+    {
+      "ingredientKey": "melis",
+      "displayName": "Melis",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0398,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mork-sjokolade",
+      "displayName": "Mørk sjokolade",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.529,
+      "substitutions": [
+        "kokesjokolade"
+      ]
+    },
+    {
+      "ingredientKey": "fersk-gjaer",
+      "displayName": "Fersk gjær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "natron",
+      "displayName": "Natron",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.31,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hornsalt",
+      "displayName": "Hornsalt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.53076923,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kakaopulver",
+      "displayName": "Kakaopulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.262,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "potetmel",
+      "displayName": "Potetmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.095,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "brunt-sukker",
+      "displayName": "Brunt sukker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.057,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lys-sirup",
+      "displayName": "Lys sirup",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.035,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mork-sirup",
+      "displayName": "Mørk sirup",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.039,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljeekstrakt",
+      "displayName": "Vaniljeekstrakt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.418,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gelatinplater",
+      "displayName": "Gelatinplater",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.795,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "marsipan",
+      "displayName": "Marsipan",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0698,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rosiner",
+      "displayName": "Rosiner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1278,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvit-sjokolade",
+      "displayName": "Hvit sjokolade",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.41666667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mandelmel",
+      "displayName": "Mandelmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2445,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rugmel",
+      "displayName": "Siktet rugmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0215,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sammalt-hvete",
+      "displayName": "Sammalt hvetemel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0185,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "speltmel",
+      "displayName": "Speltmel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0539,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sesamfro",
+      "displayName": "Sesamfrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09833333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "solsikkefro",
+      "displayName": "Solsikkefrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07633333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "linfro",
+      "displayName": "Linfrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07114286,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "valnotter",
+      "displayName": "Valnøtter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2645,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hasselnotter",
+      "displayName": "Hasselnøtter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.222,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "agavesirup",
+      "displayName": "Agavesirup",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25102881,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "melkesjokolade",
+      "displayName": "Melkesjokolade",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2495,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljeis",
+      "displayName": "Vaniljeis",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19373737,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vaniljekrem",
+      "displayName": "Vaniljekrem",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.078375,
+      "substitutions": []
+    }
   ],
-
   "Ferdigretter": [
-    {"ingredientKey": "ferdig-pizza", "displayName": "Ferdigpizza"},
-    {"ingredientKey": "ferdig-lasagne", "displayName": "Ferdig lasagne"},
-    {"ingredientKey": "ferdig-fiskegrateng", "displayName": "Ferdig fiskegrateng"},
-    {"ingredientKey": "ferdig-marry-me-chicken", "displayName": "Ferdig Marry Me Chicken"},
-    {"ingredientKey": "ferdig-risgrot", "displayName": "Ferdig risgrøt"},
-    {"ingredientKey": "ferdig-kremet-fiskesuppe", "displayName": "Ferdig kremet fiskesuppe"},
-    {"ingredientKey": "ferdig-juletallerken", "displayName": "Ferdig juletallerken"},
-    {"ingredientKey": "ferdig-omelett", "displayName": "Ferdig omelett"},
-    {"ingredientKey": "ferdig-flotepoteter", "displayName": "Ferdige fløtepoteter og fløtegratinerte poteter"},
-    {"ingredientKey": "ferdig-pasta", "displayName": "Ferdig pastarett"},
-    {"ingredientKey": "ferdig-farikal", "displayName": "Ferdig fårikål"},
-    {"ingredientKey": "ferdig-lammefrikasse", "displayName": "Ferdig lammefrikassé"},
-    {"ingredientKey": "ferdig-kebab", "displayName": "Ferdig kebab"},
-    {"ingredientKey": "ferdig-pytt-i-panne", "displayName": "Ferdig pytt i panne"},
-    {"ingredientKey": "ferdig-biff-stroganoff", "displayName": "Ferdig biff stroganoff"},
-    {"ingredientKey": "ferdig-calzone", "displayName": "Ferdig calzone"},
-    {"ingredientKey": "ferdig-varruller", "displayName": "Ferdige vårruller"},
-    {"ingredientKey": "taco-middagskit", "displayName": "Taco-middagskit"},
-    {"ingredientKey": "ferdig-fiskesuppe", "displayName": "Ferdig fiskesuppe"},
-    {"ingredientKey": "blomkalssuppe", "displayName": "Blomkålsuppe"}
+    {
+      "ingredientKey": "ferdig-pizza",
+      "displayName": "Ferdigpizza med fyll (klar til steking eller oppvarming)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10417,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-lasagne",
+      "displayName": "Ferdig lasagne",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13363,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-fiskegrateng",
+      "displayName": "Ferdig fiskegrateng",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16989,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-marry-me-chicken",
+      "displayName": "Ferdig Marry Me Chicken",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.14433333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-risgrot",
+      "displayName": "Ferdig risgrøt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.075,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-juletallerken",
+      "displayName": "Ferdig juletallerken",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20471545,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-omelett",
+      "displayName": "Ferdig omelett",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.31703704,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-flotepoteter",
+      "displayName": "Ferdige fløtepoteter og fløtegratinerte poteter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.10214,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-pasta",
+      "displayName": "Ferdig pastarett",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11533,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-farikal",
+      "displayName": "Ferdig fårikål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.120875,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-lammefrikasse",
+      "displayName": "Ferdig lammefrikassé",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.23365385,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-kebab",
+      "displayName": "Ferdig kebab",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-pytt-i-panne",
+      "displayName": "Ferdig pytt i panne",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0708,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-biff-stroganoff",
+      "displayName": "Ferdig biff stroganoff",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.19456522,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-calzone",
+      "displayName": "Ferdig calzone",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.24045455,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-varruller",
+      "displayName": "Ferdige vårruller",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11633,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-fiskesuppe",
+      "displayName": "Spiseklar fiskesuppe (inkl. kremet, kan kreve oppvarming)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0605,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "blomkalssuppe",
+      "displayName": "Ferdig blomkålsuppe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15641509,
+      "substitutions": []
+    }
   ],
-
   "Middagstilbehør": [
-    {"ingredientKey": "potetmos", "displayName": "Potetmos"},
-    {"ingredientKey": "surkal", "displayName": "Surkål"},
-    {"ingredientKey": "ertestuing", "displayName": "Ertestuing"},
-    {"ingredientKey": "kalrotstappe", "displayName": "Kålrotstappe"},
-    {"ingredientKey": "pommes-frites", "displayName": "Pommes frites"},
-    {"ingredientKey": "ferdig-rodkal", "displayName": "Ferdig rødkål"},
-    {"ingredientKey": "krydrede-poteter", "displayName": "Krydrede poteter"}
+    {
+      "ingredientKey": "potetmos",
+      "displayName": "Ferdig tilberedt potetmos",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1304,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "surkal",
+      "displayName": "Surkål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.03089,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ertestuing",
+      "displayName": "Ertestuing",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.17605,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kalrotstappe",
+      "displayName": "Kålrotstappe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.112,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pommes-frites",
+      "displayName": "Pommes frites",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.03325,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ferdig-rodkal",
+      "displayName": "Ferdig rødkål",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04556,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "krydrede-poteter",
+      "displayName": "Krydrede poteter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12511,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "nachochips",
+      "displayName": "Nachochips",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.16162,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "potetmospulver",
+      "displayName": "Potetmospulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.20556,
+      "substitutions": []
+    }
   ],
-
   "Brød og bunner": [
-    {"ingredientKey": "naanbrod", "displayName": "Nanbrød"},
-    {"ingredientKey": "tortilla", "displayName": "Tortilla"},
-    {"ingredientKey": "pizzabunn", "displayName": "Pizzabunn"},
-    {"ingredientKey": "pizzadeig", "displayName": "Pizzadeig"},
-    {"ingredientKey": "flatbrod", "displayName": "Flatbrød"},
-    {"ingredientKey": "hvitloksbrod", "displayName": "Hvitløksbrød"},
-    {"ingredientKey": "bao-brod", "displayName": "Bao-brød"},
-    {"ingredientKey": "baguette", "displayName": "Baguette"},
-    {"ingredientKey": "brod", "displayName": "Brød"},
-    {"ingredientKey": "loff", "displayName": "Loff"},
-    {"ingredientKey": "rundstykker", "displayName": "Rundstykker"},
-    {"ingredientKey": "knekkebrod", "displayName": "Knekkebrød"},
-    {"ingredientKey": "butterdeig", "displayName": "Butterdeig"},
-    {"ingredientKey": "filodeig", "displayName": "Filodeig"},
-    {"ingredientKey": "paideig", "displayName": "Paideig"},
-    {"ingredientKey": "bradrasp", "displayName": "Brødrasp"},
-    {"ingredientKey": "panko", "displayName": "Panko"}
+    {
+      "ingredientKey": "naanbrod",
+      "displayName": "Nanbrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12654,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tortilla",
+      "displayName": "Hvetetortilla (inkl. fullkorn)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07656,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pizzabunn",
+      "displayName": "Forstekt pizzabunn uten fyll",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11083333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pizzadeig",
+      "displayName": "Rå, ustekt pizzadeig (inkl. utkjevlet deig)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1049,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "flatbrod",
+      "displayName": "Norsk sprøtt flatbrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.13781818,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvitloksbrod",
+      "displayName": "Hvitløksbrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.06257143,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bao-brod",
+      "displayName": "Bao-brød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18481481,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "baguette",
+      "displayName": "Baguette",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07633,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "brod",
+      "displayName": "Vanlig brød (ikke loff, glutenfritt eller polarbrød)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05853,
+      "substitutions": [
+        "loff"
+      ]
+    },
+    {
+      "ingredientKey": "loff",
+      "displayName": "Loff",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.03272727,
+      "substitutions": [
+        "brod"
+      ]
+    },
+    {
+      "ingredientKey": "rundstykker",
+      "displayName": "Rundstykker",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.05967,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "knekkebrod",
+      "displayName": "Knekkebrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.25549,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "butterdeig",
+      "displayName": "Butterdeig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08333333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "filodeig",
+      "displayName": "Filodeig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0936,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "paideig",
+      "displayName": "Paideig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "bradrasp",
+      "displayName": "Brødrasp",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.112,
+      "substitutions": [
+        "panko"
+      ]
+    },
+    {
+      "ingredientKey": "panko",
+      "displayName": "Panko",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.545,
+      "substitutions": [
+        "bradrasp"
+      ]
+    },
+    {
+      "ingredientKey": "digestivekjeks",
+      "displayName": "Digestivekjeks",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.09375,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "focaccia",
+      "displayName": "Focaccia",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.108,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hamburgerbrod",
+      "displayName": "Hamburgerbrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1275,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "lompe",
+      "displayName": "Lompe",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.06034,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tortilla-mais",
+      "displayName": "Maistortilla",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3165,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pitabrod",
+      "displayName": "Pitabrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11619,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "polsebrod",
+      "displayName": "Pølsebrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.04773,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rispapir",
+      "displayName": "Rispapir",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.49104478,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tacoskjell",
+      "displayName": "Tacoskjell",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.17407407,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "wontonark",
+      "displayName": "Wontonark",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1995,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "glutenfritt-brod",
+      "displayName": "Glutenfritt brød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.103,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "polarbrod",
+      "displayName": "Polarbrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08333333,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "libabrod",
+      "displayName": "Mykt libabrød",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.07121212,
+      "substitutions": []
+    }
   ],
-
   "Krydder og urter": [
-    {"ingredientKey": "timian", "displayName": "Timian"},
-    {"ingredientKey": "gresslok", "displayName": "Gressløk"},
-    {"ingredientKey": "salt", "displayName": "Salt"},
-    {"ingredientKey": "sort-pepper", "displayName": "Sort pepper"},
-    {"ingredientKey": "hvit-pepper", "displayName": "Hvit pepper"},
-    {"ingredientKey": "paprikapulver", "displayName": "Paprikapulver"},
-    {"ingredientKey": "roykt-paprikapulver", "displayName": "Røkt paprikapulver"},
-    {"ingredientKey": "chiliflak", "displayName": "Chiliflak"},
-    {"ingredientKey": "kajennepepper", "displayName": "Kajennepepper"},
-    {"ingredientKey": "spisskummen", "displayName": "Spisskummen"},
-    {"ingredientKey": "koriander-malt", "displayName": "Malt korianderfrø"},
-    {"ingredientKey": "karripulver", "displayName": "Karripulver"},
-    {"ingredientKey": "gurkemeie", "displayName": "Gurkemeie"},
-    {"ingredientKey": "ingefaer", "displayName": "Fersk ingefær"},
-    {"ingredientKey": "malt-ingefaer", "displayName": "Malt ingefær"},
-    {"ingredientKey": "kardemomme", "displayName": "Malt kardemomme"},
-    {"ingredientKey": "kanelstang", "displayName": "Kanelstang"},
-    {"ingredientKey": "muskat", "displayName": "Muskatnøtt"},
-    {"ingredientKey": "malt-nellik", "displayName": "Malt nellik"},
-    {"ingredientKey": "allehande", "displayName": "Allehånde"},
-    {"ingredientKey": "laurbaerblad", "displayName": "Laurbærblad"},
-    {"ingredientKey": "oregano-torket", "displayName": "Tørket oregano"},
-    {"ingredientKey": "basilikum", "displayName": "Fersk basilikum"},
-    {"ingredientKey": "dill", "displayName": "Dill"},
-    {"ingredientKey": "kruspersille", "displayName": "Kruspersille"},
-    {"ingredientKey": "bladpersille", "displayName": "Bladpersille"},
-    {"ingredientKey": "rosmarin", "displayName": "Rosmarin"},
-    {"ingredientKey": "koriander-fersk", "displayName": "Fersk koriander"},
-    {"ingredientKey": "mynte", "displayName": "Mynte"},
-    {"ingredientKey": "salvie", "displayName": "Salvie"},
-    {"ingredientKey": "estragon", "displayName": "Estragon"},
-    {"ingredientKey": "hvitlokspulver", "displayName": "Hvitløkspulver"}
+    {
+      "ingredientKey": "timian",
+      "displayName": "Fersk timian",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gresslok",
+      "displayName": "Fersk gressløk",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "salt",
+      "displayName": "Salt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.0159,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sort-pepper",
+      "displayName": "Sort pepper",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.60769,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvit-pepper",
+      "displayName": "Hvit pepper",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.03846154,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "paprikapulver",
+      "displayName": "Paprikapulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.38571,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "roykt-paprikapulver",
+      "displayName": "Røkt paprikapulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.4,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "chiliflak",
+      "displayName": "Chiliflak",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.51304348,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kajennepepper",
+      "displayName": "Kajennepepper",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.21290323,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "spisskummen",
+      "displayName": "Spisskummen",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.77742,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "koriander-malt",
+      "displayName": "Malt korianderfrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.025,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "karripulver",
+      "displayName": "Karripulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.552,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gurkemeie",
+      "displayName": "Gurkemeie",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.7,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ingefaer",
+      "displayName": "Fersk ingefær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.139,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "malt-ingefaer",
+      "displayName": "Malt ingefær",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.94666667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kardemomme",
+      "displayName": "Malt kardemomme",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.81538462,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "kanelstang",
+      "displayName": "Kanelstang",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.25,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "muskat",
+      "displayName": "Muskatnøtt",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.99,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "malt-nellik",
+      "displayName": "Malt nellik",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.99,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "allehande",
+      "displayName": "Allehånde",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.89230769,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "laurbaerblad",
+      "displayName": "Laurbærblad",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.85714286,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "oregano-torket",
+      "displayName": "Tørket oregano",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.45,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "basilikum",
+      "displayName": "Fersk basilikum",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "dill",
+      "displayName": "Fersk dill",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.095,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rosmarin",
+      "displayName": "Fersk rosmarin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "koriander-fersk",
+      "displayName": "Fersk koriander",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "mynte",
+      "displayName": "Fersk mynte",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "salvie",
+      "displayName": "Fersk salvie",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "estragon",
+      "displayName": "Fersk estragon",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvitlokspulver",
+      "displayName": "Hvitløkspulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.57011494,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "chilipulver",
+      "displayName": "Chilipulver",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.70909091,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "fennikelfro",
+      "displayName": "Fennikelfrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.798,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "karve",
+      "displayName": "Karve",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.67,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "safran",
+      "displayName": "Safran",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 239.8,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "koriander-torket",
+      "displayName": "Tørkede korianderblader",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.2,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "basilikum-torket",
+      "displayName": "Tørket basilikum",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.6826087,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "dill-torket",
+      "displayName": "Tørket dill",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.878125,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "persille-torket",
+      "displayName": "Tørket persille",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.2,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rosmarin-torket",
+      "displayName": "Tørket rosmarin",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.06666667,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "timian-torket",
+      "displayName": "Tørket timian",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 2.98,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "persille",
+      "displayName": "Fersk persille (blad- eller kruspersille)",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.205,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "oregano-fersk",
+      "displayName": "Fersk oregano",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 1.245,
+      "substitutions": []
+    }
+  ],
+  "Drikke til matlaging": [
+    {
+      "ingredientKey": "appelsinjuice",
+      "displayName": "Appelsinjuice",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0266,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "eplejuice",
+      "displayName": "Eplejuice",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0252,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ol-lyst",
+      "displayName": "Lyst øl",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0796,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "ol-morkt",
+      "displayName": "Mørkt øl",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.0864,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "sitronsaft",
+      "displayName": "Sitronsaft (presset eller på flaske)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.22435,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "hvitvin",
+      "displayName": "Tørr hvitvin",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.18,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rodvin",
+      "displayName": "Tørr rødvin",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0.18,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "vann",
+      "displayName": "Vann til matlaging (uten kullsyre)",
+      "canonicalUnit": "ml",
+      "estimatedPricePerUnit": 0,
+      "substitutions": []
+    }
+  ],
+  "Nøtter og frø": [
+    {
+      "ingredientKey": "cashewnotter",
+      "displayName": "Cashewnøtter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.21086,
+      "substitutions": [
+        "mandler"
+      ]
+    },
+    {
+      "ingredientKey": "chiafro",
+      "displayName": "Chiafrø",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.12543,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "gresskarkjerner",
+      "displayName": "Gresskarkjerner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.15167,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "peanotter",
+      "displayName": "Peanøtter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.08145,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "peanottsmor",
+      "displayName": "Peanøttsmør",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.094,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pinjekjerner",
+      "displayName": "Pinjekjerner",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.766,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "pistasjnotter",
+      "displayName": "Pistasjnøtter",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.37886,
+      "substitutions": []
+    }
+  ],
+  "Plantebaserte proteiner": [
+    {
+      "ingredientKey": "falafel",
+      "displayName": "Falafel",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2385,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "plantebasert-burger",
+      "displayName": "Plantebasert burger",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18481,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "plantebasert-middagsdeig",
+      "displayName": "Plantebasert middagsdeig",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.3396,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "rokt-tofu",
+      "displayName": "Røkt tofu",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.1912,
+      "substitutions": [
+        "tofu-fast"
+      ]
+    },
+    {
+      "ingredientKey": "silketofu",
+      "displayName": "Silketofu",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.28246753,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tempeh",
+      "displayName": "Tempeh",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.2396,
+      "substitutions": []
+    },
+    {
+      "ingredientKey": "tofu-fast",
+      "displayName": "Tofu fast",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.18852,
+      "substitutions": [
+        "rokt-tofu"
+      ]
+    }
+  ],
+  "Middagskit": [
+    {
+      "ingredientKey": "taco-middagskit",
+      "displayName": "Taco-middagskit med flere komponenter som settes sammen",
+      "canonicalUnit": "g",
+      "estimatedPricePerUnit": 0.11114754,
+      "substitutions": []
+    }
   ]
 }
